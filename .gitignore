@@ -1,0 +1,13 @@
+.env
+backend/target/
+frontend/node_modules/
+frontend/dist/
+.idea/
+.vscode/
+.DS_Store
+.env.prod
+backups/
+
+# Documentazione interna non pubblicata (documento di progetto e suo generatore)
+docs/
+backend;C/

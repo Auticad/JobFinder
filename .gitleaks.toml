@@ -1,0 +1,13 @@
+# Configurazione di gitleaks: regole predefinite più poche eccezioni documentate.
+title = "JobFinder"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Segnaposto e dati di prova che non sono segreti"
+paths = [
+  '''(^|/)\.env(\.prod)?\.example$''',
+  '''backend/src/test/''',
+  '''frontend/package-lock\.json''',
+]

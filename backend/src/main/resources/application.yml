@@ -1,0 +1,127 @@
+server:
+  port: 8080
+  shutdown: graceful
+  # dietro nginx: indirizzo reale del client da X-Forwarded-For (serve alla protezione del login)
+  forward-headers-strategy: native
+
+spring:
+  application:
+    name: jobfinder-backend
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/jobfinder}
+    username: ${DB_USER:jobfinder}
+    password: ${DB_PASSWORD:jobfinder}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+app:
+  version: @project.version@
+  # Primo amministratore: creato all'avvio solo se non ne esiste già uno (vedi AdminBootstrap)
+  bootstrap:
+    admin:
+      username: ${ADMIN_USERNAME:admin}
+      email: ${ADMIN_EMAIL:admin@jobfinder.local}
+      password: ${ADMIN_PASSWORD:}
+      must-change-password: ${ADMIN_MUST_CHANGE_PASSWORD:true}
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    # Durata del token di accesso: breve, perché la sessione si rinnova da sola con il token di rinnovo
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:30}
+  session:
+    # Cookie solo su HTTPS (Secure): vuoto = attivo in produzione, spento in sviluppo
+    cookie-secure: ${SESSION_COOKIE_SECURE:}
+    # Durata del token di rinnovo (scorrevole) e limite assoluto dal login
+    refresh-days: ${SESSION_REFRESH_DAYS:14}
+    max-days: ${SESSION_MAX_DAYS:30}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  linkedin:
+    # Pagine lette per ricerca (massimo prudenziale: 10) e User-Agent dichiarato
+    max-pages: ${LINKEDIN_MAX_PAGES:10}
+    user-agent: ${LINKEDIN_USER_AGENT:JobFinder/0.1 (portale di ricerca annunci di lavoro)}
+  settings:
+    # Chiave AES (base64, 32 byte) per cifrare le chiavi API; se vuota viene derivata da JWT_SECRET
+    encryption-key: ${SETTINGS_ENCRYPTION_KEY:}
+  mail:
+    # Destinazione delle email quando l'SMTP nelle Impostazioni è vuoto (simulazione con Mailpit)
+    mailpit-host: ${MAILPIT_HOST:localhost}
+    mailpit-port: ${MAILPIT_PORT:1025}
+    default-from: ${MAIL_DEFAULT_FROM:JobFinder <noreply@jobfinder.local>}
+  # Indirizzo del portale usato nei link delle email
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  # Protezione del login: tentativi falliti ammessi per utente e per indirizzo nella finestra
+  login:
+    max-per-user: ${LOGIN_MAX_PER_USER:5}
+    max-per-ip: ${LOGIN_MAX_PER_IP:20}
+    window-minutes: ${LOGIN_WINDOW_MINUTES:15}
+  subito:
+    # Pagine di risultati lette per ogni ricerca su Subito.it (massimo prudenziale: 5)
+    max-pages: ${SUBITO_MAX_PAGES:5}
+  ai:
+    # none = nessuna funzione con IA (predefinito); claude = API di Anthropic (serve ANTHROPIC_API_KEY);
+    # openai = API di OpenAI (serve OPENAI_API_KEY). In entrambi i casi serve anche il consenso dell'utente
+    provider: ${AI_PROVIDER:none}
+    # Limiti prudenziali: chiamate reali al giorno per utente e spesa mensile complessiva (0 = nessun limite di spesa)
+    daily-limit-per-user: ${AI_DAILY_LIMIT_PER_USER:20}
+    monthly-budget-usd: ${AI_MONTHLY_BUDGET_USD:5}
+    cache-days: ${AI_CACHE_DAYS:30}
+    # Testo massimo (caratteri) inviabile al provider in una richiesta
+    max-input-chars: ${AI_MAX_INPUT_CHARS:60000}
+    claude:
+      api-key: ${ANTHROPIC_API_KEY:}
+      model: ${AI_CLAUDE_MODEL:claude-sonnet-5-5}
+      base-url: ${AI_CLAUDE_BASE_URL:https://api.anthropic.com}
+      api-version: ${AI_CLAUDE_API_VERSION:2026-10-21}
+      # Prezzi in dollari per milione di token (Sonnet 5.5: 2 in ingresso, 10 in uscita); aggiornali se cambi modello
+      price-input-per-mtok: ${AI_CLAUDE_PRICE_INPUT:2.0}
+      price-output-per-mtok: ${AI_CLAUDE_PRICE_OUTPUT:10.0}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: ${AI_OPENAI_MODEL:gpt-6.1-terra}
+      base-url: ${AI_OPENAI_BASE_URL:https://api.openai.com}
+      # Livello di ragionamento: none evita token di ragionamento a pagamento; vuoto = non inviato (modello di default)
+      reasoning-effort: ${AI_OPENAI_REASONING_EFFORT:none}
+      # Prezzi in dollari per milione di token (gpt-6.1-terra: 0,50 in ingresso, 2,50 in uscita); aggiornali se cambi modello
+      price-input-per-mtok: ${AI_OPENAI_PRICE_INPUT:0.5}
+      price-output-per-mtok: ${AI_OPENAI_PRICE_OUTPUT:2.5}
+  # Affinità semantica (Fase 7, facoltativa): embeddings di OpenAI con la stessa chiave OPENAI_API_KEY (funzionano anche con AI_PROVIDER=none).
+  # Serve comunque il consenso dell'utente; il calcolo parte solo dal pulsante «Calcola le affinità».
+  semantic:
+    model: ${SEMANTIC_MODEL:text-embedding-3-small}
+    price-per-mtok: ${SEMANTIC_PRICE_PER_MTOK:0.02}
+    max-per-refresh: ${SEMANTIC_MAX_PER_REFRESH:200}
+    min-reference: ${SEMANTIC_MIN_REFERENCE:10}
+    ad-chars: 3000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+# Documentazione delle API: http://localhost:8080/api/docs/ui (spenta in produzione)
+springdoc:
+  api-docs:
+    path: /api/docs
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    path: /api/docs/ui
+    enabled: ${SWAGGER_ENABLED:true}
+    operations-sorter: alpha
+    tags-sorter: alpha
+  paths-to-match: /api/**

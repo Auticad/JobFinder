@@ -1,0 +1,23 @@
+# Profilo di produzione (SPRING_PROFILES_ACTIVE=prod): vedi docker-compose.prod.yml e README
+server:
+  # il backend sta dietro nginx: indirizzo del client e protocollo dalle intestazioni X-Forwarded-*
+  forward-headers-strategy: native
+  error:
+    include-message: never
+    include-stacktrace: never
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN

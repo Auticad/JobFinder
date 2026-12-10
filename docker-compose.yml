@@ -1,0 +1,78 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: jobfinder-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${DB_PORT:-5434}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: jobfinder-backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      # Token di accesso breve: la sessione si rinnova da sola con il cookie di rinnovo (14 giorni, massimo 30)
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-30}
+      SETTINGS_ENCRYPTION_KEY: ${SETTINGS_ENCRYPTION_KEY:-}
+      # Primo amministratore (solo se non ne esiste già uno); senza password ne viene generata una, scritta nel log
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@jobfinder.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      LINKEDIN_USER_AGENT: ${LINKEDIN_USER_AGENT:-JobFinder/0.1 (portale di ricerca annunci di lavoro)}
+      # Funzioni con IA: none = spente (predefinito). Con claude servono ANTHROPIC_API_KEY, con openai OPENAI_API_KEY, e il consenso di ogni utente
+      AI_PROVIDER: ${AI_PROVIDER:-none}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AI_OPENAI_MODEL: ${AI_OPENAI_MODEL:-gpt-6.1-terra}
+      AI_OPENAI_REASONING_EFFORT: ${AI_OPENAI_REASONING_EFFORT:-none}
+      AI_CLAUDE_MODEL: ${AI_CLAUDE_MODEL:-claude-sonnet-5-5}
+      AI_CLAUDE_API_VERSION: ${AI_CLAUDE_API_VERSION:-2026-10-21}
+      AI_DAILY_LIMIT_PER_USER: ${AI_DAILY_LIMIT_PER_USER:-20}
+      AI_MONTHLY_BUDGET_USD: ${AI_MONTHLY_BUDGET_USD:-5}
+      # Affinità semantica (facoltativa): usa OPENAI_API_KEY e il consenso dell'utente
+      SEMANTIC_MAX_PER_REFRESH: ${SEMANTIC_MAX_PER_REFRESH:-200}
+      CORS_ALLOWED_ORIGINS: http://localhost:${FRONTEND_PORT:-3000},http://127.0.0.1:${FRONTEND_PORT:-3000},http://localhost:5173
+      # Email simulate: se l'SMTP nelle Impostazioni è vuoto si invia a Mailpit
+      # Fuso orario del portale: orari salvati e mostrati, ora del riepilogo email
+      TZ: ${TZ:-Europe/Rome}
+      MAILPIT_HOST: mailpit
+      MAILPIT_PORT: 1025
+      FRONTEND_URL: http://localhost:${FRONTEND_PORT:-3000}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  # Cattura le email del portale e le mostra su http://localhost:8025 (nessuna email esce davvero)
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: jobfinder-mailpit
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${MAILPIT_UI_PORT:-8025}:8025"
+
+  frontend:
+    build: ./frontend
+    container_name: jobfinder-frontend
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:

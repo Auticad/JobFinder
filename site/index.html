@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobFinder – ricerca annunci di lavoro con punteggio spiegato</title>
+<meta name="description" content="Portale personale che raccoglie annunci di lavoro, li ordina in base al tuo profilo spiegando ogni punteggio e prepara CV e lettere. Java, Spring Boot, React, PostgreSQL.">
+<style>
+  :root { --accent:#e6a817; --ink:#222; --muted:#6a6a6a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+  h1 { font-size:2.1rem; margin:0 0 .4rem; }
+  h2 { color:var(--accent); font-size:1.35rem; margin:2.6rem 0 .6rem; border-bottom:2px solid var(--accent); padding-bottom:.25rem; }
+  p { margin:.6rem 0; }
+  .lead { font-size:1.1rem; color:#333; }
+  .note { background:#fff8e1; border-left:3px solid var(--accent); padding:.7rem 1rem; margin:1.2rem 0; font-size:.95rem; }
+  .ok { background:#e8f5e9; border-left:3px solid #2e7d32; padding:.7rem 1rem; margin:1.2rem 0; font-size:.95rem; }
+  figure { margin:1rem 0 1.6rem; }
+  figure img { width:100%; height:auto; border:1px solid #ddd; border-radius:6px; }
+  figcaption { font-size:.85rem; color:var(--muted); margin-top:.35rem; }
+  code { background:#f0ede8; color:#8b4513; padding:.05rem .3rem; border-radius:3px; font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:.9em; }
+  pre { background:#fffdf0; border-left:3px solid var(--accent); padding:.8rem 1rem; overflow-x:auto; font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:.9rem; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; margin:1rem 0; }
+  th { background:var(--accent); color:#fff; text-align:left; padding:.45rem .6rem; }
+  td { border-bottom:1px solid #e4e4e4; padding:.45rem .6rem; vertical-align:top; }
+  a { color:#1565c0; }
+  .btns a { display:inline-block; margin:.3rem .5rem .3rem 0; padding:.5rem .9rem; border:1px solid var(--accent); border-radius:5px; text-decoration:none; color:#222; background:#fffdf0; }
+  footer { margin-top:3rem; font-size:.85rem; color:var(--muted); border-top:1px solid #ddd; padding-top:1rem; }
+  @media print { figure, table, pre { break-inside:avoid; } pre { white-space:pre-wrap; } .btns { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>JobFinder</h1>
+  <p class="lead">Un portale personale per cercare lavoro: raccoglie gli annunci da più fonti, li ordina in base al <strong>tuo</strong> profilo spiegando ogni punteggio e ti aiuta a preparare CV e lettere.</p>
+  <div class="btns">
+    <a href="https://github.com/Auticad/JobFinder">Codice e documentazione su GitHub</a>
+    <a href="https://github.com/Auticad/JobFinder/blob/main/DOCUMENTAZIONE.md">Riferimento tecnico</a>
+  </div>
+
+  <div class="ok"><strong>In breve.</strong> Imposti dei robot di ricerca; il portale scarica gli annunci, toglie i doppioni e assegna un punteggio da 0 a 100 mostrando, criterio per criterio, da cosa deriva. L'intelligenza artificiale è <strong>facoltativa e spenta di default</strong>: parte solo dopo un consenso esplicito. Il resto funziona senza inviare nulla a servizi esterni.</div>
+
+  <div class="note">Le schermate sono state scattate su una copia dimostrativa con <strong>dati interamente inventati</strong> e con un servizio di IA simulato: i testi di lettera e valutazione sono esempi, non l'output di un modello reale.</div>
+
+  <h2>Punteggio personale, con la spiegazione</h2>
+  <p>Sette criteri (competenze, ruolo, zona, remoto, contratto, stipendio, freschezza) con pesi scelti da te. Un criterio non valutabile per un annuncio non conta né a favore né contro, e lo vedi indicato.</p>
+  <figure><img src="screenshots/annunci-classifica.png" alt="Elenco annunci ordinato per punteggio, con la spiegazione del primo"><figcaption>Annunci ordinati per punteggio personale.</figcaption></figure>
+  <figure><img src="screenshots/criteri-e-pesi.png" alt="Pagina Classifica con i criteri e i pesi"><figcaption>Pesi da 0 (escluso) a 5, contratti graditi e stipendio minimo.</figcaption></figure>
+
+  <h2>CV, profilo e alias delle competenze</h2>
+  <p>Il CV è cifrato nel database. Per ogni competenza puoi indicare alias come <code>Power BI | PowerBI</code>; «Suggerisci alias» li cerca negli annunci che vedi, senza IA, e li propone solo se compaiono davvero e fanno trovare la competenza dove oggi non risulta.</p>
+  <figure><img src="screenshots/alias-suggeriti.png" alt="CV e profilo con alias suggeriti"><figcaption>Alias suggeriti: valgono solo dopo «Salva il profilo».</figcaption></figure>
+
+  <h2>Lettere e valutazione del CV (IA facoltativa)</h2>
+  <figure><img src="screenshots/lettere.png" alt="Lettera di presentazione"><figcaption>Bozza di lettera: il nome non viene inviato al servizio di IA.</figcaption></figure>
+  <p>La valutazione <strong>non è un punteggio ATS</strong>: ogni requisito dell'annuncio è confrontato con il CV dal programma e mostra la prova («Nel CV», «Solo nel profilo», «Non trovato»).</p>
+  <figure><img src="screenshots/valutazione-cv.png" alt="Valutazione del CV rispetto a un annuncio"><figcaption>Requisiti, prove dal CV e suggerimenti.</figcaption></figure>
+
+  <h2>Robot, candidature, panoramica</h2>
+  <figure><img src="screenshots/robot.png" alt="Robot di ricerca"></figure>
+  <figure><img src="screenshots/candidature.png" alt="Candidature per stato"></figure>
+  <figure><img src="screenshots/panoramica.png" alt="Panoramica"></figure>
+
+  <h2>Che cosa lascia il portale</h2>
+  <table>
+    <thead><tr><th>Funzione</th><th>Invia qualcosa all'esterno?</th></tr></thead>
+    <tbody>
+      <tr><td>Robot di ricerca</td><td>Sì: la ricerca verso le fonti scelte</td></tr>
+      <tr><td>Classifica, alias suggeriti, leggibilità e confronto dei requisiti</td><td>No: tutto si calcola nel backend</td></tr>
+      <tr><td>Bozza del profilo, lettere, requisiti dell'annuncio</td><td>Solo con consenso e provider scelto; il nome non parte</td></tr>
+      <tr><td>Affinità semantica (facoltativa)</td><td>Solo con consenso proprio e su richiesta esplicita</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Limiti dichiarati</h2>
+  <p>Il punteggio serve a ordinare, non a giudicare. Il confronto è di forma (parole intere). L'affinità semantica, misurata dall'autore su un solo profilo e circa 130 annunci, non ha migliorato l'ordinamento: per questo resta spenta di default.</p>
+
+  <h2>Tecnologie</h2>
+  <pre>Java 21 · Spring Boot 4 · Spring Security · Flyway
+React 19 · Vite · nginx
+PostgreSQL 16 · Docker Compose
+JUnit + Testcontainers · Vitest · GitHub Actions</pre>
+
+  <footer>Tutti i diritti riservati. Il progetto non ha una licenza d'uso: codice, testi e immagini non possono essere riutilizzati senza il permesso dell'autore (<a href="https://github.com/Auticad">Auticad</a>).</footer>
+</main>
+</body>
+</html>

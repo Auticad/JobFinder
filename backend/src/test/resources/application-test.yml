@@ -1,0 +1,19 @@
+# Profilo dei test di integrazione: database da Testcontainers, niente lavori programmati
+app:
+  bootstrap:
+    admin:
+      username: admin
+      email: admin@jobfinder.local
+      password: ProvaAdmin2030
+      must-change-password: false
+  jwt:
+    secret: test-secret-test-secret-test-secret-test-secret-1234
+  scheduler:
+    initial-delay-ms: 3600000
+  digest:
+    cron: "-"
+  cleanup:
+    cron: "-"
+  login:
+    max-per-user: 5
+    max-per-ip: 1000
