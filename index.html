@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JobFinder – ricerca annunci di lavoro con punteggio spiegato</title>
-<meta name="description" content="Portale personale che raccoglie annunci di lavoro, li ordina in base al tuo profilo spiegando ogni punteggio e prepara CV e lettere. Java, Spring Boot, React, PostgreSQL.">
+<meta name="description" content="Portale personale che raccoglie annunci di lavoro, li ordina in base al tuo profilo spiegando ogni punteggio segue le candidature su una bacheca, adatta il CV agli annunci e prepara ai colloqui. Java, Spring Boot, React, PostgreSQL.">
 <style>
   :root { --accent:#e6a817; --ink:#222; --muted:#6a6a6a; }
   * { box-sizing:border-box; }
@@ -33,13 +33,13 @@
 <body>
 <main>
   <h1>JobFinder</h1>
-  <p class="lead">Un portale personale per cercare lavoro: raccoglie gli annunci da più fonti, li ordina in base al <strong>tuo</strong> profilo spiegando ogni punteggio e ti aiuta a preparare CV e lettere.</p>
+  <p class="lead">Un portale personale per cercare lavoro: raccoglie gli annunci da più fonti, li ordina in base al <strong>tuo</strong> profilo spiegando ogni punteggio e ti aiuta a seguire le candidature, adattare il CV, scrivere lettere e prepararti ai colloqui.</p>
   <div class="btns">
     <a href="https://github.com/Auticad/JobFinder">Codice e documentazione su GitHub</a>
     <a href="https://github.com/Auticad/JobFinder/blob/main/DOCUMENTAZIONE.md">Riferimento tecnico</a>
   </div>
 
-  <div class="ok"><strong>In breve.</strong> Imposti dei robot di ricerca; il portale scarica gli annunci, toglie i doppioni e assegna un punteggio da 0 a 100 mostrando, criterio per criterio, da cosa deriva. L'intelligenza artificiale è <strong>facoltativa e spenta di default</strong>: parte solo dopo un consenso esplicito. Il resto funziona senza inviare nulla a servizi esterni.</div>
+  <div class="ok"><strong>In breve.</strong> Imposti dei robot di ricerca; il portale scarica gli annunci, toglie i doppioni e assegna un punteggio da 0 a 100 mostrando, criterio per criterio, da cosa deriva. L'intelligenza artificiale è <strong>facoltativa e spenta di default</strong>: parte solo dopo un consenso esplicito. Il resto, compresi la bacheca delle candidature e il banco di domande per i colloqui, funziona senza inviare nulla a servizi esterni.</div>
 
   <div class="note">Le schermate sono state scattate su una copia dimostrativa con <strong>dati interamente inventati</strong> e con un servizio di IA simulato: i testi di lettera e valutazione sono esempi, non l'output di un modello reale.</div>
 
@@ -57,10 +57,24 @@
   <p>La valutazione <strong>non è un punteggio ATS</strong>: ogni requisito dell'annuncio è confrontato con il CV dal programma e mostra la prova («Nel CV», «Solo nel profilo», «Non trovato»).</p>
   <figure><img src="screenshots/valutazione-cv.png" alt="Valutazione del CV rispetto a un annuncio"><figcaption>Requisiti, prove dal CV e suggerimenti.</figcaption></figure>
 
-  <h2>Robot, candidature, panoramica</h2>
+  <h2>Candidature su una bacheca Kanban</h2>
+  <p>Sette colonne (Da candidare, Candidato, Colloquio HR, Colloquio tecnico, Offerta, Rifiutato, Nessuna risposta): sposti le schede trascinandole o dal menu a tendina, e un clic apre l'annuncio. Le automazioni <strong>non spostano né cancellano mai nulla</strong>: ricordano il colloquio, segnalano le candidature ferme e propongono un sollecito o un ringraziamento (testo scritto dall'IA solo con il tuo consenso).</p>
+  <figure><img src="screenshots/candidature.png" alt="Bacheca Kanban delle candidature"><figcaption>Bacheca delle candidature, con promemoria e avvisi sulle schede.</figcaption></figure>
+
+  <h2>CV adattato a un annuncio (IA facoltativa)</h2>
+  <p>L'IA riordina e riformula solo ciò che è già nel CV e nel profilo. Il programma controlla il risultato: numeri che non compaiono nei tuoi dati sono segnalati «Da controllare». Ogni versione si salva cifrata, si modifica a mano e si scarica in DOCX e PDF; un report indica che cosa è cambiato e quali requisiti il CV non copre.</p>
+  <figure><img src="screenshots/cv-adattato.png" alt="CV adattato con report e avvisi"><figcaption>Versione salvata: report delle modifiche, avvisi e testo modificabile.</figcaption></figure>
+
+  <h2>Allenamento ai colloqui e simulazione</h2>
+  <p>Un banco di 155 domande curate a mano (124 tecniche e 31 di colloquio HR, in italiano e inglese, su tre livelli) con risposte brevi, nascoste finché non le chiedi. C'è una versione stampabile (A4 o PDF dal browser), una valutazione facoltativa delle tue risposte e una simulazione di colloquio: una domanda alla volta, una sola richiesta all'IA a fine prova, media calcolata dal programma e nessun testo conservato, solo i punteggi.</p>
+  <figure><img src="screenshots/allenamento.png" alt="Pagina di allenamento ai colloqui"><figcaption>Allenamento: domande per argomento e livello, risposta da rivelare, «Sapevo» o «Da ripassare».</figcaption></figure>
+  <figure><img src="screenshots/simulazione-risultato.png" alt="Risultato di una simulazione di colloquio"><figcaption>Esito di una simulazione: media, punti di forza, media per argomento (dati di esempio).</figcaption></figure>
+
+  <h2>Robot, panoramica e uso da telefono</h2>
   <figure><img src="screenshots/robot.png" alt="Robot di ricerca"></figure>
-  <figure><img src="screenshots/candidature.png" alt="Candidature per stato"></figure>
   <figure><img src="screenshots/panoramica.png" alt="Panoramica"></figure>
+  <p>Il menu laterale è raggiungibile a ogni larghezza: su schermi stretti diventa un pulsante «Menu» che si apre e si chiude da solo.</p>
+  <figure><img src="screenshots/menu-mobile.png" alt="Menu aperto su uno schermo stretto" style="max-width:320px"><figcaption>Menu su schermo stretto (390 px).</figcaption></figure>
 
   <h2>Che cosa lascia il portale</h2>
   <table>
@@ -68,7 +82,9 @@
     <tbody>
       <tr><td>Robot di ricerca</td><td>Sì: la ricerca verso le fonti scelte</td></tr>
       <tr><td>Classifica, alias suggeriti, leggibilità e confronto dei requisiti</td><td>No: tutto si calcola nel backend</td></tr>
-      <tr><td>Bozza del profilo, lettere, requisiti dell'annuncio</td><td>Solo con consenso e provider scelto; il nome non parte</td></tr>
+      <tr><td>Bozza del profilo, lettere, CV adattato, requisiti dell'annuncio</td><td>Solo con consenso e provider scelto; il nome non parte</td></tr>
+      <tr><td>Valutazione delle risposte e simulazione di colloquio</td><td>Solo con consenso; partono domanda, risposta di riferimento e il testo scritto, mai CV o profilo</td></tr>
+      <tr><td>Bacheca, banco di domande, allenamento, stampa</td><td>No: tutto resta nel portale</td></tr>
       <tr><td>Affinità semantica (facoltativa)</td><td>Solo con consenso proprio e su richiesta esplicita</td></tr>
     </tbody>
   </table>
