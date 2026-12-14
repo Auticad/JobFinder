@@ -79,10 +79,12 @@ export function formatDate(value) {
   return new Date(value).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-/** Stati della candidatura, nell'ordine delle colonne della pagina Candidature. */
+/** Stati della candidatura, nell'ordine delle colonne della pagina Candidature (esclusa «Da candidare», che non è uno stato). */
 export const APPLICATION_STATUS = {
   APPLIED: 'Candidato',
-  INTERVIEW: 'Colloquio',
+  INTERVIEW_HR: 'Colloquio HR',
+  INTERVIEW_TECH: 'Colloquio tecnico',
   OFFER: 'Offerta',
   REJECTED: 'Rifiutato',
+  NO_REPLY: 'Nessuna risposta',
 };

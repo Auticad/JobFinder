@@ -39,7 +39,7 @@ public class AdSearchService {
                    COALESCE(u.first_found, st.created_at) AS first_found, st.seen_at IS NULL AS is_new,
                    u.robots::text AS robots_json,
                    COALESCE(st.saved, FALSE) AS saved, COALESCE(st.dismissed, FALSE) AS dismissed, st.note,
-                   st.application_status, st.applied_at, st.status_changed_at
+                   st.application_status, st.applied_at, st.status_changed_at, st.interview_at, st.review_at
             """;
 
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
@@ -151,6 +151,14 @@ public class AdSearchService {
     }
 
     public AdItem get(String username, long adId) {
+        return get(username, adId, true);
+    }
+
+    /**
+     * visibleOnly=false serve dopo una modifica dello stato: togliendo dai salvati un annuncio che nessun robot
+     * trova più, l'annuncio non è più visibile ma la risposta deve comunque descriverlo (altrimenti l'operazione fallirebbe).
+     */
+    AdItem get(String username, long adId, boolean visibleOnly) {
         MapSqlParameterSource p = new MapSqlParameterSource()
                 .addValue("userId", userId(username)).addValue("adId", adId);
         List<AdItem> found = jdbc.query(SELECT_ITEM + """
@@ -162,8 +170,8 @@ public class AdSearchService {
                       GROUP BY l.job_ad_id) u ON u.job_ad_id = a.id
                 LEFT JOIN user_ad_states st ON st.job_ad_id = a.id AND st.user_id = :userId
                 JOIN job_sources s ON s.code = a.source_code
-                WHERE a.id = :adId AND
-                """ + VISIBLE, p, mapper());
+                WHERE a.id = :adId
+                """ + (visibleOnly ? " AND " + VISIBLE : ""), p, mapper());
         if (found.isEmpty()) throw ApiException.notFound("Annuncio non trovato");
         return found.get(0);
     }
@@ -229,7 +237,8 @@ public class AdSearchService {
                 rs.getBoolean("is_new"), robots(rs.getString("robots_json")),
                 rs.getBoolean("saved"), rs.getBoolean("dismissed"), rs.getString("note"),
                 rs.getString("application_status"), toLdt(rs.getTimestamp("applied_at")),
-                toLdt(rs.getTimestamp("status_changed_at")));
+                toLdt(rs.getTimestamp("status_changed_at")),
+                toLdt(rs.getTimestamp("interview_at")), toLdt(rs.getTimestamp("review_at")));
     }
 
     private List<RobotRef> robots(String raw) {

@@ -18,7 +18,11 @@ import ProfilePage from './pages/ProfilePage.jsx';
 import CandidatePage from './pages/CandidatePage.jsx';
 import EvaluationsPage from './pages/EvaluationsPage.jsx';
 import RankingPage from './pages/RankingPage.jsx';
+import CvVersionsPage from './pages/CvVersionsPage.jsx';
 import LettersPage from './pages/LettersPage.jsx';
+import SimulationPage from './pages/SimulationPage.jsx';
+import TrainingPage from './pages/TrainingPage.jsx';
+import PrintQuestionsPage from './pages/PrintQuestionsPage.jsx';
 import AdminUsersPage from './pages/AdminUsersPage.jsx';
 import AdminRunsPage from './pages/AdminRunsPage.jsx';
 import { useAuth } from './context/AuthContext.jsx';
@@ -35,6 +39,7 @@ export default function App() {
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/change-password" element={<ChangePasswordPage />} />
+      <Route path="/training/print" element={<ProtectedRoute><PrintQuestionsPage /></ProtectedRoute>} />
       <Route
         element={
           <ProtectedRoute>
@@ -53,7 +58,10 @@ export default function App() {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/candidate" element={<CandidatePage />} />
+        <Route path="/cv-versions" element={<CvVersionsPage />} />
         <Route path="/letters" element={<LettersPage />} />
+        <Route path="/training" element={<TrainingPage />} />
+        <Route path="/simulation" element={<SimulationPage />} />
         <Route path="/evaluations" element={<EvaluationsPage />} />
         <Route path="/ranking" element={<RankingPage />} />
         <Route path="/settings" element={<AdminOnly><SettingsPage /></AdminOnly>} />

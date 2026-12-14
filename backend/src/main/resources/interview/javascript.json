@@ -1,0 +1,190 @@
+{
+ "topic": "javascript",
+ "kind": "tech",
+ "title": {
+  "it": "JavaScript",
+  "en": "JavaScript"
+ },
+ "questions": [
+  {
+   "id": "javascript-01",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra var, let e const?",
+    "en": "What is the difference between var, let and const?"
+   },
+   "a": {
+    "it": "var ha scope di funzione ed è soggetta a hoisting con valore undefined. let e const hanno scope di blocco. const impedisce di riassegnare la variabile, ma un oggetto o array assegnato può essere comunque modificato.",
+    "en": "var is function-scoped and hoisted with the value undefined. let and const are block-scoped. const prevents reassigning the variable, but an object or array assigned to it can still be mutated."
+   }
+  },
+  {
+   "id": "javascript-02",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra == e ===?",
+    "en": "What is the difference between == and ===?"
+   },
+   "a": {
+    "it": "== confronta convertendo i tipi (0 == '0' è true). === confronta valore e tipo senza conversioni. Si usa quasi sempre ===.",
+    "en": "== compares after converting types (0 == '0' is true). === compares value and type without conversion. You almost always use ===."
+   }
+  },
+  {
+   "id": "javascript-03",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra null e undefined?",
+    "en": "What is the difference between null and undefined?"
+   },
+   "a": {
+    "it": "undefined indica un valore non assegnato (variabile dichiarata ma vuota, proprietà mancante). null è un'assenza di valore messa volontariamente dal programmatore.",
+    "en": "undefined means a value was never assigned (declared variable with no value, missing property). null is an intentional absence of value set by the programmer."
+   }
+  },
+  {
+   "id": "javascript-04",
+   "level": 1,
+   "q": {
+    "it": "Cosa sono i valori truthy e falsy?",
+    "en": "What are truthy and falsy values?"
+   },
+   "a": {
+    "it": "Nei contesti booleani ogni valore viene trattato come vero o falso. I falsy sono false, 0, '', null, undefined, NaN (e 0n); tutto il resto è truthy, compresi [] e {}.",
+    "en": "In boolean contexts every value is treated as true or false. Falsy values are false, 0, '', null, undefined, NaN (and 0n); everything else is truthy, including [] and {}."
+   }
+  },
+  {
+   "id": "javascript-05",
+   "level": 1,
+   "q": {
+    "it": "Come funzionano map, filter e reduce?",
+    "en": "How do map, filter and reduce work?"
+   },
+   "a": {
+    "it": "map trasforma ogni elemento e restituisce un nuovo array della stessa lunghezza. filter tiene solo gli elementi che passano una condizione. reduce combina tutti gli elementi in un solo valore (somma, oggetto). Nessuno modifica l'array originale.",
+    "en": "map transforms every element and returns a new array of the same length. filter keeps only the elements that pass a condition. reduce combines all elements into a single value (sum, object). None of them changes the original array."
+   }
+  },
+  {
+   "id": "javascript-06",
+   "level": 2,
+   "q": {
+    "it": "Cos'è l'hoisting?",
+    "en": "What is hoisting?"
+   },
+   "a": {
+    "it": "Le dichiarazioni vengono registrate prima dell'esecuzione: le funzioni dichiarate sono utilizzabili prima della riga in cui compaiono, var esiste ma vale undefined. let e const esistono ma non sono accessibili prima della dichiarazione (temporal dead zone).",
+    "en": "Declarations are registered before execution: function declarations can be used before the line where they appear, var exists but is undefined. let and const exist but cannot be accessed before their declaration (temporal dead zone)."
+   }
+  },
+  {
+   "id": "javascript-07",
+   "level": 2,
+   "q": {
+    "it": "Cos'è una closure? Fai un esempio d'uso.",
+    "en": "What is a closure? Give a usage example."
+   },
+   "a": {
+    "it": "È una funzione che ricorda le variabili dello scope in cui è stata creata, anche dopo che quello scope è terminato. Esempio: un contatore creato da una funzione che restituisce una funzione increment, con il valore nascosto all'esterno.",
+    "en": "It is a function that remembers the variables of the scope where it was created, even after that scope has ended. Example: a counter built by a function that returns an increment function, keeping the value hidden from outside."
+   }
+  },
+  {
+   "id": "javascript-08",
+   "level": 2,
+   "q": {
+    "it": "Come si comporta this? Che differenza c'è con le arrow function?",
+    "en": "How does this behave? How do arrow functions differ?"
+   },
+   "a": {
+    "it": "In una funzione normale this dipende da come viene chiamata (oggetto a sinistra del punto, globale, undefined in strict mode). Le arrow function non hanno un proprio this: usano quello dello scope in cui sono definite.",
+    "en": "In a regular function this depends on how it is called (object before the dot, global, undefined in strict mode). Arrow functions have no own this: they use the one from the scope where they are defined."
+   }
+  },
+  {
+   "id": "javascript-09",
+   "level": 2,
+   "q": {
+    "it": "Cosa sono spread e destructuring? A cosa servono?",
+    "en": "What are spread and destructuring? What are they for?"
+   },
+   "a": {
+    "it": "Lo spread (...) espande un array o oggetto, utile per copiarlo o unirlo senza modificarlo ({...a, nome: 'x'}). Il destructuring estrae valori in variabili con una sola riga (const {id, nome} = utente).",
+    "en": "Spread (...) expands an array or object, handy for copying or merging without mutating ({...a, name: 'x'}). Destructuring pulls values into variables in one line (const {id, name} = user)."
+   }
+  },
+  {
+   "id": "javascript-10",
+   "level": 2,
+   "q": {
+    "it": "Differenza tra copia superficiale e profonda di un oggetto.",
+    "en": "What is the difference between a shallow and a deep copy of an object?"
+   },
+   "a": {
+    "it": "La copia superficiale (spread, Object.assign) duplica solo il primo livello: gli oggetti annidati restano condivisi. Per quella profonda si usa structuredClone, oppure si ricostruisce la struttura a mano.",
+    "en": "A shallow copy (spread, Object.assign) duplicates only the first level: nested objects stay shared. For a deep copy you use structuredClone, or rebuild the structure by hand."
+   }
+  },
+  {
+   "id": "javascript-11",
+   "level": 2,
+   "q": {
+    "it": "Cos'è una Promise? Che vantaggio ha rispetto alle callback?",
+    "en": "What is a Promise? What is its advantage over callbacks?"
+   },
+   "a": {
+    "it": "Rappresenta il risultato futuro di un'operazione asincrona, con stati pending, fulfilled o rejected. Si concatena con then/catch ed evita il «callback hell» annidato, con una gestione degli errori unica.",
+    "en": "It represents the future result of an asynchronous operation, with states pending, fulfilled or rejected. It chains with then/catch and avoids nested «callback hell», with a single error-handling path."
+   }
+  },
+  {
+   "id": "javascript-12",
+   "level": 2,
+   "q": {
+    "it": "Come funziona async/await? Come si gestiscono gli errori?",
+    "en": "How does async/await work? How do you handle errors?"
+   },
+   "a": {
+    "it": "async fa restituire una Promise alla funzione; await sospende la funzione fino al risultato, senza bloccare il resto del programma. Gli errori si gestiscono con try/catch attorno all'await.",
+    "en": "async makes a function return a Promise; await pauses the function until the result arrives, without blocking the rest of the program. Errors are handled with try/catch around the await."
+   }
+  },
+  {
+   "id": "javascript-13",
+   "level": 3,
+   "q": {
+    "it": "Come funziona l'event loop?",
+    "en": "How does the event loop work?"
+   },
+   "a": {
+    "it": "JavaScript esegue su un solo thread con una call stack. Le operazioni asincrone (timer, rete) vengono gestite dall'ambiente e i loro callback finiscono in code. Quando lo stack è vuoto l'event loop li esegue, dando priorità alle microtask (Promise) sulle macrotask (setTimeout).",
+    "en": "JavaScript runs on one thread with a call stack. Asynchronous operations (timers, network) are handled by the environment and their callbacks go into queues. When the stack is empty the event loop runs them, giving microtasks (Promises) priority over macrotasks (setTimeout)."
+   }
+  },
+  {
+   "id": "javascript-14",
+   "level": 3,
+   "q": {
+    "it": "Fetch restituisce errore se il server risponde 404? Come si gestisce?",
+    "en": "Does fetch fail when the server answers 404? How do you handle it?"
+   },
+   "a": {
+    "it": "No: la Promise di fetch viene rifiutata solo per errori di rete. Con 404 o 500 viene risolta, quindi bisogna controllare response.ok (o status) e lanciare un errore a mano prima di leggere il body.",
+    "en": "No: the fetch Promise rejects only on network errors. With 404 or 500 it resolves, so you must check response.ok (or status) and throw an error yourself before reading the body."
+   }
+  },
+  {
+   "id": "javascript-15",
+   "level": 3,
+   "q": {
+    "it": "Cos'è il prototype e come funzionano le classi in JavaScript?",
+    "en": "What is the prototype and how do classes work in JavaScript?"
+   },
+   "a": {
+    "it": "Ogni oggetto ha un collegamento a un prototype da cui eredita proprietà e metodi: se non trova qualcosa lo cerca lungo la catena. La sintassi class è un modo più leggibile di usare gli stessi prototype.",
+    "en": "Every object links to a prototype from which it inherits properties and methods: if something is not found it is looked up along the chain. The class syntax is a more readable way of using the same prototypes."
+   }
+  }
+ ]
+}

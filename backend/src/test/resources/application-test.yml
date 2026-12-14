@@ -12,6 +12,8 @@ app:
     initial-delay-ms: 3600000
   digest:
     cron: "-"
+  automation:
+    cron: "-"
   cleanup:
     cron: "-"
   login:

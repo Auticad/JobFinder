@@ -14,7 +14,8 @@ public final class AdDtos {
             String excerpt, boolean remote, String salaryText, String contractText, String url,
             LocalDateTime publishedAt, LocalDateTime firstFoundAt, boolean isNew, List<RobotRef> robots,
             boolean saved, boolean dismissed, String note, String applicationStatus,
-            LocalDateTime appliedAt, LocalDateTime statusChangedAt) {}
+            LocalDateTime appliedAt, LocalDateTime statusChangedAt,
+            LocalDateTime interviewAt, LocalDateTime reviewAt) {}
 
     /**
      * Pagina di risultati. Con l'ordinamento per punteggio, scores contiene la spiegazione di ogni annuncio della
@@ -51,8 +52,17 @@ public final class AdDtos {
     /** Numero di annunci per stato, per le schede in cima alla ricerca. */
     public record AdCounts(long active, long fresh, long saved, long applied, long dismissed) {}
 
-    /** Modifica parziale dello stato: i campi null restano invariati; note "" e applicationStatus "" cancellano. */
-    public record AdStatePatch(Boolean seen, Boolean saved, Boolean dismissed, String note, String applicationStatus) {}
+    /**
+     * Modifica parziale dello stato: i campi null restano invariati; note, applicationStatus e interviewAt "" cancellano.
+     * interviewAt: data e ora del colloquio (ISO, es. 2026-12-20T10:30), ammessa solo per una scheda in Colloquio.
+     * stillActive true: l'utente conferma che una candidatura ferma è ancora in corso (azzera il conteggio dei giorni).
+     */
+    public record AdStatePatch(Boolean seen, Boolean saved, Boolean dismissed, String note, String applicationStatus,
+                               String interviewAt, Boolean stillActive) {
+        public AdStatePatch(Boolean seen, Boolean saved, Boolean dismissed, String note, String applicationStatus) {
+            this(seen, saved, dismissed, note, applicationStatus, null, null);
+        }
+    }
 
     public record MarkSeenResult(int updated) {}
 }

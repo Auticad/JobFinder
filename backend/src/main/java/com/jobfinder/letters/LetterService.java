@@ -43,12 +43,17 @@ public class LetterService {
     static final int MAX_NOTES_CHARS = 500;
     static final int MAX_OUTPUT_TOKENS = 1200;
 
-    /** adId: annuncio; language: it|en; tone: FORMAL|DIRECT|WARM; notes: indicazioni facoltative dell'utente. */
-    public record GenerateRequest(Long adId, String language, String tone, String notes) {}
+    /** adId: annuncio; language: it|en; tone: FORMAL|DIRECT|WARM; notes: indicazioni facoltative dell'utente;
+     *  kind: COVER (predefinito) | FOLLOW_UP | THANK_YOU. */
+    public record GenerateRequest(Long adId, String language, String tone, String notes, String kind) {
+        public GenerateRequest(Long adId, String language, String tone, String notes) {
+            this(adId, language, tone, notes, null);
+        }
+    }
 
     /** Una lettera. In elenco {@code content} è null; {@code cached} è true solo subito dopo la generazione. */
     public record Letter(long id, Long adId, String adTitle, String adCompany, String adUrl, String language, String tone,
-                         boolean edited, LocalDateTime createdAt, LocalDateTime updatedAt, String provider, String model,
+                         String kind, boolean edited, LocalDateTime createdAt, LocalDateTime updatedAt, String provider, String model,
                          boolean fromCv, String content, boolean cached) {}
 
     private final JdbcTemplate jdbc;
@@ -83,6 +88,8 @@ public class LetterService {
         if (!LetterPrompts.LANGUAGES.containsKey(language)) throw ApiException.badRequest("Lingua non supportata");
         String tone = req.tone() == null || req.tone().isBlank() ? "FORMAL" : req.tone().trim().toUpperCase();
         if (!LetterPrompts.TONES.containsKey(tone)) throw ApiException.badRequest("Tono non valido");
+        String kind = req.kind() == null || req.kind().isBlank() ? LetterPrompts.COVER : req.kind().trim().toUpperCase();
+        if (!LetterPrompts.KINDS.contains(kind)) throw ApiException.badRequest("Tipo di testo non valido");
         String notes = TextCleaner.line(req.notes());
         if (notes.length() > MAX_NOTES_CHARS) {
             throw ApiException.badRequest("Le indicazioni sono troppo lunghe (massimo " + MAX_NOTES_CHARS + " caratteri)");
@@ -109,9 +116,10 @@ public class LetterService {
         cv.ifPresent(c -> docs.add(new AiDocument("cv", LetterPrompts.truncate(c.text(), LetterPrompts.MAX_CV_CHARS))));
         if (!profileText.isBlank()) docs.add(new AiDocument("profilo", profileText));
 
-        int variant = count("SELECT COUNT(*) FROM generated_letters WHERE user_id = ? AND job_ad_id = ?", userId, ad.id()) + 1;
-        AiResult result = ai.run(userId, new AiRequest("LETTER", LetterPrompts.VERSION,
-                LetterPrompts.instructions(language, tone), docs, LetterPrompts.task(ad.company(), notes, variant),
+        int variant = count("SELECT COUNT(*) FROM generated_letters WHERE user_id = ? AND job_ad_id = ? AND kind = ?",
+                userId, ad.id(), kind) + 1;
+        AiResult result = ai.run(userId, new AiRequest("LETTER", LetterPrompts.version(kind),
+                LetterPrompts.instructions(kind, language, tone), docs, LetterPrompts.task(kind, ad.company(), notes, variant),
                 MAX_OUTPUT_TOKENS));
 
         String text = finish(result.text(), displayName(user));
@@ -121,10 +129,10 @@ public class LetterService {
         long id = tx.execute(status -> {
             Long newId = jdbc.queryForObject("""
                     INSERT INTO generated_letters (user_id, job_ad_id, cv_document_id, content_encrypted, provider, model,
-                                                   prompt_version, ad_title, ad_company, ad_url, language, tone)
-                    VALUES (?, ?, ?, '', ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
-                    """, Long.class, userId, ad.id(), cvId, result.provider(), result.model(), LetterPrompts.VERSION,
-                    cut(ad.title(), 500), cut(ad.company(), 255), cut(ad.url(), 1000), language, tone);
+                                                   prompt_version, ad_title, ad_company, ad_url, language, tone, kind)
+                    VALUES (?, ?, ?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
+                    """, Long.class, userId, ad.id(), cvId, result.provider(), result.model(), LetterPrompts.version(kind),
+                    cut(ad.title(), 500), cut(ad.company(), 255), cut(ad.url(), 1000), language, tone, kind);
             jdbc.update("UPDATE generated_letters SET content_encrypted = ? WHERE id = ?",
                     cipher.encryptText(text, ctx(userId, newId)), newId);
             return newId;
@@ -132,7 +140,7 @@ public class LetterService {
         log.info("Lettera generata: utente {}, lettera {}, annuncio {}, in cache: {}", userId, id, ad.id(), result.cached());
         Letter saved = get(userId, id);
         return new Letter(saved.id(), saved.adId(), saved.adTitle(), saved.adCompany(), saved.adUrl(), saved.language(),
-                saved.tone(), saved.edited(), saved.createdAt(), saved.updatedAt(), saved.provider(), saved.model(),
+                saved.tone(), saved.kind(), saved.edited(), saved.createdAt(), saved.updatedAt(), saved.provider(), saved.model(),
                 saved.fromCv(), saved.content(), result.cached());
     }
 
@@ -150,7 +158,7 @@ public class LetterService {
         String enc = jdbc.queryForObject("SELECT content_encrypted FROM generated_letters WHERE id = ?", String.class, id);
         try {
             String content = cipher.decryptText(enc, ctx(userId, id));
-            return new Letter(l.id(), l.adId(), l.adTitle(), l.adCompany(), l.adUrl(), l.language(), l.tone(), l.edited(),
+            return new Letter(l.id(), l.adId(), l.adTitle(), l.adCompany(), l.adUrl(), l.language(), l.tone(), l.kind(), l.edited(),
                     l.createdAt(), l.updatedAt(), l.provider(), l.model(), l.fromCv(), content, false);
         } catch (IllegalStateException e) {
             log.error("Lettera {} non decifrabile: chiave di cifratura cambiata o dato alterato", id);
@@ -180,13 +188,13 @@ public class LetterService {
     // ---------- interni ----------
 
     private static final String SELECT = """
-            SELECT id, job_ad_id, ad_title, ad_company, ad_url, language, tone, edited, created_at, updated_at, provider, model,
+            SELECT id, job_ad_id, ad_title, ad_company, ad_url, language, tone, kind, edited, created_at, updated_at, provider, model,
                    cv_document_id IS NOT NULL AS from_cv
             FROM generated_letters""";
 
     private static final RowMapper<Letter> MAPPER = (rs, i) -> new Letter(rs.getLong("id"), (Long) rs.getObject("job_ad_id"),
             rs.getString("ad_title"), rs.getString("ad_company"), rs.getString("ad_url"), rs.getString("language"),
-            rs.getString("tone"), rs.getBoolean("edited"), rs.getTimestamp("created_at").toLocalDateTime(),
+            rs.getString("tone"), rs.getString("kind"), rs.getBoolean("edited"), rs.getTimestamp("created_at").toLocalDateTime(),
             rs.getTimestamp("updated_at").toLocalDateTime(), rs.getString("provider"), rs.getString("model"),
             rs.getBoolean("from_cv"), null, false);
 

@@ -1,0 +1,190 @@
+{
+ "topic": "db-app",
+ "kind": "tech",
+ "title": {
+  "it": "Scambio dati tra database e applicazione",
+  "en": "Data exchange between database and application"
+ },
+ "questions": [
+  {
+   "id": "db-app-01",
+   "level": 1,
+   "q": {
+    "it": "Come comunica un'applicazione Java con un database?",
+    "en": "How does a Java application talk to a database?"
+   },
+   "a": {
+    "it": "Tramite un driver JDBC: l'applicazione apre una connessione, invia istruzioni SQL e legge i risultati. In pratica si usa un livello più alto (Spring Data JPA, JdbcTemplate) che nasconde il codice ripetitivo.",
+    "en": "Through a JDBC driver: the application opens a connection, sends SQL statements and reads the results. In practice you use a higher layer (Spring Data JPA, JdbcTemplate) that hides the repetitive code."
+   }
+  },
+  {
+   "id": "db-app-02",
+   "level": 1,
+   "q": {
+    "it": "Cos'è una SQL injection e come si previene?",
+    "en": "What is SQL injection and how do you prevent it?"
+   },
+   "a": {
+    "it": "È l'inserimento di SQL malevolo in un campo che viene concatenato alla query. Si previene con query parametrizzate (PreparedStatement, parametri JPA) che trattano l'input sempre come dato, mai come codice.",
+    "en": "It is the insertion of malicious SQL into a field that gets concatenated into a query. You prevent it with parameterized queries (PreparedStatement, JPA parameters) that always treat input as data, never as code."
+   }
+  },
+  {
+   "id": "db-app-03",
+   "level": 1,
+   "q": {
+    "it": "Cosa significa ACID per una transazione?",
+    "en": "What does ACID mean for a transaction?"
+   },
+   "a": {
+    "it": "Atomicità (tutto o niente), Consistenza (i vincoli restano validi), Isolamento (transazioni concorrenti non si disturbano), Durabilità (dopo il commit il dato è salvato anche in caso di guasto).",
+    "en": "Atomicity (all or nothing), Consistency (constraints stay valid), Isolation (concurrent transactions do not interfere), Durability (after commit the data is saved even after a failure)."
+   }
+  },
+  {
+   "id": "db-app-04",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra INNER JOIN e LEFT JOIN?",
+    "en": "What is the difference between INNER JOIN and LEFT JOIN?"
+   },
+   "a": {
+    "it": "INNER JOIN restituisce solo le righe che hanno corrispondenza in entrambe le tabelle. LEFT JOIN restituisce tutte le righe della tabella a sinistra, con NULL dove a destra non c'è corrispondenza.",
+    "en": "INNER JOIN returns only rows that match in both tables. LEFT JOIN returns all rows of the left table, with NULL where there is no match on the right."
+   }
+  },
+  {
+   "id": "db-app-05",
+   "level": 2,
+   "q": {
+    "it": "Cos'è un ORM e cosa fa JPA/Hibernate?",
+    "en": "What is an ORM and what do JPA/Hibernate do?"
+   },
+   "a": {
+    "it": "Un ORM collega gli oggetti Java alle tabelle: JPA è la specifica, Hibernate l'implementazione più usata. Con annotazioni come @Entity, @Id, @Column mappa classi su tabelle e genera le query, ma non dispensa dal conoscere SQL.",
+    "en": "An ORM maps Java objects to tables: JPA is the specification, Hibernate the most used implementation. With annotations such as @Entity, @Id, @Column it maps classes to tables and generates queries, but it does not replace knowing SQL."
+   }
+  },
+  {
+   "id": "db-app-06",
+   "level": 2,
+   "q": {
+    "it": "Come si mappano le relazioni tra tabelle in JPA?",
+    "en": "How do you map relations between tables in JPA?"
+   },
+   "a": {
+    "it": "Con @OneToMany, @ManyToOne, @ManyToMany. Il lato che contiene la chiave esterna è il proprietario (@JoinColumn); l'altro usa mappedBy. Per i casi comuni conviene @ManyToOne lazy ed evitare relazioni bidirezionali non necessarie.",
+    "en": "With @OneToMany, @ManyToOne, @ManyToMany. The side holding the foreign key is the owner (@JoinColumn); the other uses mappedBy. For common cases a lazy @ManyToOne is preferred, avoiding unnecessary bidirectional relations."
+   }
+  },
+  {
+   "id": "db-app-07",
+   "level": 2,
+   "q": {
+    "it": "Che differenza c'è tra caricamento LAZY ed EAGER? Cos'è la LazyInitializationException?",
+    "en": "What is the difference between LAZY and EAGER loading? What is LazyInitializationException?"
+   },
+   "a": {
+    "it": "LAZY carica la relazione solo al primo accesso, EAGER subito insieme all'entità. L'eccezione compare quando si accede a una relazione lazy dopo la chiusura della sessione/transazione: si risolve caricando i dati necessari nella query (JOIN FETCH) o con un DTO.",
+    "en": "LAZY loads the relation only on first access, EAGER immediately with the entity. The exception appears when a lazy relation is accessed after the session/transaction is closed: fix it by loading what you need in the query (JOIN FETCH) or with a DTO."
+   }
+  },
+  {
+   "id": "db-app-08",
+   "level": 2,
+   "q": {
+    "it": "A cosa serve un indice e quali sono i suoi costi?",
+    "en": "What is an index for and what are its costs?"
+   },
+   "a": {
+    "it": "Accelera le ricerche, i filtri e gli ordinamenti sulle colonne indicizzate, come l'indice di un libro. Occupa spazio e rallenta inserimenti e aggiornamenti, quindi si crea sulle colonne usate davvero nelle query.",
+    "en": "It speeds up searches, filters and sorting on the indexed columns, like a book's index. It takes space and slows inserts and updates, so you create it on columns that queries really use."
+   }
+  },
+  {
+   "id": "db-app-09",
+   "level": 2,
+   "q": {
+    "it": "Che cos'è un connection pool e perché si usa?",
+    "en": "What is a connection pool and why is it used?"
+   },
+   "a": {
+    "it": "Aprire una connessione al database è costoso, quindi se ne mantiene un gruppo pronto da riutilizzare (HikariCP in Spring Boot). Il numero massimo va dimensionato: troppo piccolo crea attese, troppo grande sovraccarica il database.",
+    "en": "Opening a database connection is expensive, so a group is kept ready for reuse (HikariCP in Spring Boot). The maximum size must be tuned: too small causes waiting, too large overloads the database."
+   }
+  },
+  {
+   "id": "db-app-10",
+   "level": 2,
+   "q": {
+    "it": "Come si gestiscono le modifiche allo schema del database nel tempo?",
+    "en": "How do you manage database schema changes over time?"
+   },
+   "a": {
+    "it": "Con strumenti di migrazione come Flyway o Liquibase: script SQL numerati, versionati nel repository ed eseguiti in ordine, una sola volta per ambiente. Uno script già applicato non si modifica, se ne scrive uno nuovo.",
+    "en": "With migration tools such as Flyway or Liquibase: numbered SQL scripts versioned in the repository and run in order, once per environment. An applied script is never edited; you write a new one."
+   }
+  },
+  {
+   "id": "db-app-11",
+   "level": 2,
+   "q": {
+    "it": "Perché non conviene mai caricare tutta una tabella per poi filtrare nel codice?",
+    "en": "Why should you never load a whole table and filter it in code?"
+   },
+   "a": {
+    "it": "Il database è fatto per filtrare, ordinare e aggregare, anche con indici; spostare migliaia di righe in memoria spreca rete e RAM. Filtri, ordinamento e paginazione vanno nella query (WHERE, ORDER BY, LIMIT).",
+    "en": "The database is built to filter, sort and aggregate, with indexes; moving thousands of rows into memory wastes network and RAM. Filters, sorting and pagination belong in the query (WHERE, ORDER BY, LIMIT)."
+   }
+  },
+  {
+   "id": "db-app-12",
+   "level": 3,
+   "q": {
+    "it": "Cosa sono i livelli di isolamento delle transazioni?",
+    "en": "What are transaction isolation levels?"
+   },
+   "a": {
+    "it": "Definiscono cosa una transazione vede delle altre in corso. Da READ COMMITTED (legge solo dati confermati) a SERIALIZABLE (come se fossero eseguite una dopo l'altra); più è alto, meno anomalie (dirty read, non-repeatable read, phantom) e più costo in concorrenza.",
+    "en": "They define what a transaction sees of other running ones. From READ COMMITTED (reads only committed data) to SERIALIZABLE (as if run one after another); the higher the level, the fewer anomalies (dirty read, non-repeatable read, phantom) and the higher the concurrency cost."
+   }
+  },
+  {
+   "id": "db-app-13",
+   "level": 3,
+   "q": {
+    "it": "Come si evitano gli aggiornamenti persi quando due utenti modificano lo stesso dato?",
+    "en": "How do you avoid lost updates when two users edit the same data?"
+   },
+   "a": {
+    "it": "Con il locking ottimistico: un campo @Version viene controllato in fase di salvataggio; se qualcun altro ha già modificato la riga l'aggiornamento fallisce e l'utente deve ricaricare. In casi particolari si usa il locking pessimistico (SELECT … FOR UPDATE).",
+    "en": "With optimistic locking: a @Version field is checked on save; if someone else already changed the row the update fails and the user must reload. In special cases pessimistic locking is used (SELECT … FOR UPDATE)."
+   }
+  },
+  {
+   "id": "db-app-14",
+   "level": 3,
+   "q": {
+    "it": "Come si convertono i dati tra entità del database e oggetti dell'API?",
+    "en": "How do you convert between database entities and API objects?"
+   },
+   "a": {
+    "it": "Con una conversione esplicita verso DTO (mappatura manuale, record o librerie come MapStruct) nel livello service. Così il contratto dell'API e lo schema del database possono evolvere separatamente e si leggono solo le colonne necessarie.",
+    "en": "With an explicit conversion to DTOs (manual mapping, records or libraries such as MapStruct) in the service layer. This way the API contract and database schema can evolve separately and only the needed columns are read."
+   }
+  },
+  {
+   "id": "db-app-15",
+   "level": 3,
+   "q": {
+    "it": "Quando conviene una colonna JSON in PostgreSQL e quando una tabella normalizzata?",
+    "en": "When is a JSON column in PostgreSQL appropriate versus a normalized table?"
+   },
+   "a": {
+    "it": "JSON/JSONB va bene per dati semi-strutturati che cambiano forma o che si leggono sempre insieme. Per dati su cui si filtra, si fanno join o si vogliono vincoli di integrità conviene una tabella normalizzata.",
+    "en": "JSON/JSONB suits semi-structured data that changes shape or is always read together. For data you filter on, join, or want integrity constraints for, a normalized table is better."
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import { notificationsApi } from '../api/client.js';
 import { formatDateTime } from '../labels.js';
 
 const POLL_MS = 60_000;
-const ICONS = { NEW_ADS: '🆕', ROBOT_FAILING: '⚠️' };
+const ICONS = { NEW_ADS: '🆕', ROBOT_FAILING: '⚠️', INTERVIEW_REMINDER: '📅', STALLED_APPLICATIONS: '⏳' };
 
 /** Campanella nella barra laterale: numero di notifiche non lette e ultime notifiche in un pannello. */
 export default function NotificationBell() {

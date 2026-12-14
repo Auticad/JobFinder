@@ -2,12 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { adsApi, lettersApi } from '../api/client.js';
 import AiNotice, { useAiStatus } from '../components/AiNotice.jsx';
-import { LETTER_LANGUAGES, LETTER_TONES, aiBlockedReason, aiReady, letterFileName, wordCount } from '../aiUtils.js';
+import { LETTER_KINDS, LETTER_LANGUAGES, LETTER_TONES, aiBlockedReason, aiReady, letterFileName, wordCount } from '../aiUtils.js';
 import { formatDateTime } from '../labels.js';
 
 export default function LettersPage() {
   const [params, setParams] = useSearchParams();
   const adParam = params.get('ad');
+  const kindParam = params.get('kind');
   const { status, error: statusError, refresh, setStatus } = useAiStatus();
   const [letters, setLetters] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
@@ -27,14 +28,15 @@ export default function LettersPage() {
 
   // dalla pagina di un annuncio si arriva con ?ad=ID: si apre il modulo di generazione
   const adId = adParam && /^\d+$/.test(adParam) ? Number(adParam) : null;
+  const kind = kindParam && kindParam in LETTER_KINDS ? kindParam : 'COVER';
 
   return (
     <>
       <header className="page-header">
         <div>
-          <h1>Lettere di presentazione</h1>
+          <h1>Lettere e messaggi</h1>
           <p className="muted">
-            Bozze scritte dall'IA a partire dall'annuncio, dal tuo CV e dal profilo. Sono un punto di partenza: rileggi e correggi sempre prima di inviare.
+            Lettere di presentazione, solleciti e ringraziamenti dopo il colloquio: bozze scritte dall'IA a partire dall'annuncio, dal tuo CV e dal profilo. Sono un punto di partenza: rileggi e correggi sempre prima di inviare.
           </p>
         </div>
       </header>
@@ -44,6 +46,7 @@ export default function LettersPage() {
       {adId && (
         <Generator
           adId={adId}
+          initialKind={kind}
           status={status}
           onDone={async (letter) => {
             await Promise.all([reload(), refresh()]);
@@ -56,11 +59,11 @@ export default function LettersPage() {
 
       <div className="letters-grid">
         <section className="card letters-list" aria-labelledby="letters-list-title">
-          <h2 id="letters-list-title">Le tue lettere</h2>
+          <h2 id="letters-list-title">I tuoi testi</h2>
           {!letters && <p className="muted">Caricamento…</p>}
           {letters && letters.length === 0 && (
             <p className="muted small">
-              Non hai ancora lettere. Apri un annuncio e premi «Scrivi la lettera»: <Link to="/">vai agli annunci</Link>.
+              Non hai ancora testi. Apri un annuncio e premi «Scrivi la lettera», oppure scrivi un sollecito dalla pagina Candidature: <Link to="/">vai agli annunci</Link>.
             </p>
           )}
           <ul className="letter-items">
@@ -69,7 +72,7 @@ export default function LettersPage() {
                 <button className={`letter-item ${l.id === selectedId ? 'selected' : ''}`} onClick={() => setSelectedId(l.id)}>
                   <strong>{l.adTitle || 'Annuncio'}</strong>
                   <span className="muted small">
-                    {[l.adCompany, formatDateTime(l.createdAt)].filter(Boolean).join(' · ')}
+                    {[l.kind && l.kind !== 'COVER' ? LETTER_KINDS[l.kind] : null, l.adCompany, formatDateTime(l.createdAt)].filter(Boolean).join(' · ')}
                     {l.edited && ' · modificata'}
                   </span>
                 </button>
@@ -89,7 +92,7 @@ export default function LettersPage() {
                 setSelectedId(null);
                 await reload();
               }}
-              onNewVersion={(id) => setParams({ ad: String(id) })}
+              onNewVersion={(id, k) => setParams({ ad: String(id), kind: k })}
             />
           ) : (
             <p className="muted">Scegli una lettera dall'elenco per leggerla, modificarla e copiarla.</p>
@@ -100,8 +103,9 @@ export default function LettersPage() {
   );
 }
 
-function Generator({ adId, status, onDone, onCancel }) {
+function Generator({ adId, initialKind, status, onDone, onCancel }) {
   const [ad, setAd] = useState(null);
+  const [kind, setKind] = useState(initialKind);
   const [language, setLanguage] = useState('it');
   const [tone, setTone] = useState('FORMAL');
   const [notes, setNotes] = useState('');
@@ -121,7 +125,7 @@ function Generator({ adId, status, onDone, onCancel }) {
     setBusy(true);
     setMsg(null);
     try {
-      const letter = await lettersApi.generate({ adId, language, tone, notes: notes.trim() || undefined });
+      const letter = await lettersApi.generate({ adId, kind, language, tone, notes: notes.trim() || undefined });
       await onDone(letter);
     } catch (err) {
       setMsg({ error: true, text: err.message });
@@ -131,7 +135,7 @@ function Generator({ adId, status, onDone, onCancel }) {
 
   return (
     <form className="card stack-form generator" onSubmit={submit} aria-labelledby="gen-title">
-      <h2 id="gen-title">Nuova lettera</h2>
+      <h2 id="gen-title">{kind === 'COVER' ? 'Nuova lettera' : `Nuovo testo: ${LETTER_KINDS[kind].toLowerCase()}`}</h2>
       {ad ? (
         <p>
           Per l'annuncio <strong>{ad.title}</strong>
@@ -148,6 +152,12 @@ function Generator({ adId, status, onDone, onCancel }) {
 
       <div className="generator-row">
         <div>
+          <label htmlFor="g-kind">Tipo di testo</label>
+          <select id="g-kind" value={kind} onChange={(e) => setKind(e.target.value)} disabled={busy}>
+            {Object.entries(LETTER_KINDS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+        <div>
           <label htmlFor="g-lang">Lingua</label>
           <select id="g-lang" value={language} onChange={(e) => setLanguage(e.target.value)} disabled={busy}>
             {Object.entries(LETTER_LANGUAGES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -163,11 +173,15 @@ function Generator({ adId, status, onDone, onCancel }) {
 
       <label htmlFor="g-notes">Indicazioni (facoltative)</label>
       <input id="g-notes" maxLength={500} value={notes} onChange={(e) => setNotes(e.target.value)} disabled={busy}
-        placeholder="Es. Metti in evidenza l'esperienza con SQL" />
+        placeholder={{
+          COVER: "Es. Metti in evidenza l'esperienza con SQL",
+          FOLLOW_UP: 'Es. Ho inviato la candidatura due settimane fa',
+          THANK_YOU: 'Es. Abbiamo parlato del progetto con Spring Boot',
+        }[kind]} />
 
       <div className="actions">
         <button type="submit" className="primary small" disabled={busy || !ad || !aiReady(status)}>
-          {busy ? 'Scrittura in corso…' : 'Genera la lettera'}
+          {busy ? 'Scrittura in corso…' : kind === 'COVER' ? 'Genera la lettera' : 'Genera il testo'}
         </button>
         <button type="button" className="secondary small" onClick={onCancel} disabled={busy}>Annulla</button>
         {blocked && !busy && <span className="small muted">{blocked}</span>}
@@ -247,7 +261,7 @@ function Editor({ id, status, onChanged, onDeleted, onNewVersion }) {
     <>
       <h2>{letter.adTitle || 'Lettera'}{letter.adCompany ? ` · ${letter.adCompany}` : ''}</h2>
       <p className="muted small">
-        {LETTER_LANGUAGES[letter.language] ?? letter.language} · {LETTER_TONES[letter.tone] ?? letter.tone} · scritta il {formatDateTime(letter.createdAt)}
+        {LETTER_KINDS[letter.kind] ?? LETTER_KINDS.COVER} · {LETTER_LANGUAGES[letter.language] ?? letter.language} · {LETTER_TONES[letter.tone] ?? letter.tone} · scritta il {formatDateTime(letter.createdAt)}
         {letter.edited && ' · modificata da te'}
         {!letter.fromCv && ' · senza CV (solo profilo)'}
       </p>
@@ -263,7 +277,7 @@ function Editor({ id, status, onChanged, onDeleted, onNewVersion }) {
         <button className="secondary small" onClick={copy} disabled={busy}>Copia</button>
         <button className="secondary small" onClick={download} disabled={busy}>Scarica .txt</button>
         {letter.adId && (
-          <button className="secondary small" onClick={() => onNewVersion(letter.adId)} disabled={busy || !aiReady(status)}
+          <button className="secondary small" onClick={() => onNewVersion(letter.adId, letter.kind ?? 'COVER')} disabled={busy || !aiReady(status)}
             title={aiReady(status) ? 'Genera un\'altra versione per lo stesso annuncio' : aiBlockedReason(status)}>
             Nuova versione
           </button>

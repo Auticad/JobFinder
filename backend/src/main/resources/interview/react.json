@@ -1,0 +1,178 @@
+{
+ "topic": "react",
+ "kind": "tech",
+ "title": {
+  "it": "React",
+  "en": "React"
+ },
+ "questions": [
+  {
+   "id": "react-01",
+   "level": 1,
+   "q": {
+    "it": "Cos'è un componente React? Che differenza c'è tra props e state?",
+    "en": "What is a React component? What is the difference between props and state?"
+   },
+   "a": {
+    "it": "Un componente è una funzione che restituisce l'interfaccia (JSX) per certi dati. Le props arrivano dal genitore e sono in sola lettura; lo state è memoria interna del componente e, quando cambia, provoca un nuovo rendering.",
+    "en": "A component is a function that returns the UI (JSX) for some data. Props come from the parent and are read-only; state is the component's own memory and, when it changes, triggers a re-render."
+   }
+  },
+  {
+   "id": "react-02",
+   "level": 1,
+   "q": {
+    "it": "Cos'è JSX?",
+    "en": "What is JSX?"
+   },
+   "a": {
+    "it": "È una sintassi che permette di scrivere markup simile a HTML dentro JavaScript. Non è HTML: viene trasformata in chiamate di funzione, e per esempio si scrive className al posto di class.",
+    "en": "It is a syntax that lets you write HTML-like markup inside JavaScript. It is not HTML: it is compiled into function calls, and for example you write className instead of class."
+   }
+  },
+  {
+   "id": "react-03",
+   "level": 1,
+   "q": {
+    "it": "Come funziona useState?",
+    "en": "How does useState work?"
+   },
+   "a": {
+    "it": "Restituisce il valore corrente e una funzione per aggiornarlo: const [n, setN] = useState(0). Chiamare setN pianifica un nuovo rendering con il valore nuovo; lo state non si modifica direttamente.",
+    "en": "It returns the current value and a function to update it: const [n, setN] = useState(0). Calling setN schedules a new render with the new value; state is never mutated directly."
+   }
+  },
+  {
+   "id": "react-04",
+   "level": 1,
+   "q": {
+    "it": "A cosa serve la prop key nelle liste?",
+    "en": "What is the key prop for in lists?"
+   },
+   "a": {
+    "it": "Permette a React di identificare ogni elemento tra un rendering e l'altro, così aggiorna solo ciò che è cambiato. Deve essere stabile e unica (un id), non l'indice se la lista può cambiare ordine.",
+    "en": "It lets React identify each item between renders so it updates only what changed. It must be stable and unique (an id), not the index when the list can be reordered."
+   }
+  },
+  {
+   "id": "react-05",
+   "level": 2,
+   "q": {
+    "it": "Come funziona useEffect e a cosa serve l'array di dipendenze?",
+    "en": "How does useEffect work and what is the dependency array for?"
+   },
+   "a": {
+    "it": "Esegue effetti collaterali (richieste, timer, sottoscrizioni) dopo il rendering. L'array indica da quali valori dipende: l'effetto riparte solo quando cambiano; con array vuoto parte una volta sola. La funzione restituita fa la pulizia.",
+    "en": "It runs side effects (requests, timers, subscriptions) after rendering. The array lists the values it depends on: the effect reruns only when they change; with an empty array it runs once. The returned function does the cleanup."
+   }
+  },
+  {
+   "id": "react-06",
+   "level": 2,
+   "q": {
+    "it": "Qual è la differenza tra componenti controllati e non controllati?",
+    "en": "What is the difference between controlled and uncontrolled components?"
+   },
+   "a": {
+    "it": "In un input controllato il valore è nello state di React (value + onChange), quindi React è la fonte di verità. In uno non controllato è il DOM a tenere il valore e lo si legge quando serve, con un ref.",
+    "en": "In a controlled input the value lives in React state (value + onChange), so React is the source of truth. In an uncontrolled one the DOM keeps the value and you read it when needed, with a ref."
+   }
+  },
+  {
+   "id": "react-07",
+   "level": 2,
+   "q": {
+    "it": "Cosa significa «sollevare lo state» (lifting state up)?",
+    "en": "What does «lifting state up» mean?"
+   },
+   "a": {
+    "it": "Quando due componenti devono condividere un dato, lo state si sposta nel loro antenato comune, che lo passa in giù come props insieme alle funzioni per modificarlo.",
+    "en": "When two components must share data, the state moves to their closest common ancestor, which passes it down as props together with the functions to change it."
+   }
+  },
+  {
+   "id": "react-08",
+   "level": 2,
+   "q": {
+    "it": "Quali sono le regole degli hook?",
+    "en": "What are the rules of hooks?"
+   },
+   "a": {
+    "it": "Si chiamano solo al livello principale di un componente o di un hook personalizzato, non dentro condizioni, cicli o funzioni annidate, perché React li riconosce dall'ordine delle chiamate, che deve essere sempre lo stesso.",
+    "en": "They are called only at the top level of a component or custom hook, not inside conditions, loops or nested functions, because React identifies them by call order, which must always be the same."
+   }
+  },
+  {
+   "id": "react-09",
+   "level": 2,
+   "q": {
+    "it": "Come si carica un dato dal server in un componente? Cosa c'è da gestire?",
+    "en": "How do you load data from the server in a component? What must you handle?"
+   },
+   "a": {
+    "it": "Di solito con fetch dentro useEffect, salvando il risultato nello state. Vanno gestiti caricamento ed errore, e la pulizia: se il componente si smonta o cambiano i parametri, la risposta vecchia va ignorata (flag o AbortController).",
+    "en": "Usually with fetch inside useEffect, saving the result in state. You must handle loading and error states, and cleanup: if the component unmounts or the parameters change, the stale response must be ignored (flag or AbortController)."
+   }
+  },
+  {
+   "id": "react-10",
+   "level": 2,
+   "q": {
+    "it": "Cos'è un hook personalizzato e quando se ne scrive uno?",
+    "en": "What is a custom hook and when do you write one?"
+   },
+   "a": {
+    "it": "È una funzione che inizia con use e usa altri hook per riutilizzare logica con stato tra componenti (per esempio useFetch o useLocalStorage). Condivide la logica, non lo state: ogni chiamata ha il proprio.",
+    "en": "It is a function starting with use that calls other hooks to reuse stateful logic between components (for example useFetch or useLocalStorage). It shares the logic, not the state: every call has its own."
+   }
+  },
+  {
+   "id": "react-11",
+   "level": 3,
+   "q": {
+    "it": "Cos'è il Virtual DOM e come funziona la riconciliazione?",
+    "en": "What is the Virtual DOM and how does reconciliation work?"
+   },
+   "a": {
+    "it": "React tiene una descrizione leggera dell'interfaccia in memoria. A ogni aggiornamento ne crea una nuova, la confronta con la precedente (diffing) e applica al DOM reale solo le differenze, che sono operazioni costose.",
+    "en": "React keeps a lightweight description of the UI in memory. On each update it builds a new one, compares it with the previous one (diffing) and applies only the differences to the real DOM, which is expensive to touch."
+   }
+  },
+  {
+   "id": "react-12",
+   "level": 3,
+   "q": {
+    "it": "Quando un componente viene ridisegnato? A cosa servono useMemo, useCallback e React.memo?",
+    "en": "When does a component re-render? What are useMemo, useCallback and React.memo for?"
+   },
+   "a": {
+    "it": "Si ridisegna quando cambia il suo state o le sue props, o quando lo fa il genitore. useMemo e useCallback conservano un valore o una funzione tra i rendering, React.memo salta il rendering se le props non cambiano. Si usano dopo aver misurato un problema, non di default.",
+    "en": "It re-renders when its state or props change, or when its parent does. useMemo and useCallback keep a value or function between renders, React.memo skips rendering if props are unchanged. Use them after measuring a problem, not by default."
+   }
+  },
+  {
+   "id": "react-13",
+   "level": 3,
+   "q": {
+    "it": "A cosa serve il Context e quali sono i suoi limiti?",
+    "en": "What is Context for and what are its limits?"
+   },
+   "a": {
+    "it": "Permette di passare dati a molti componenti senza passarli di livello in livello (tema, utente loggato). Quando il valore cambia ridisegna tutti i consumatori, quindi non va usato per dati che cambiano spesso.",
+    "en": "It lets you pass data to many components without handing it down level by level (theme, logged user). When the value changes it re-renders all consumers, so it is not suited to frequently changing data."
+   }
+  },
+  {
+   "id": "react-14",
+   "level": 3,
+   "q": {
+    "it": "Perché in modalità sviluppo con StrictMode un effetto parte due volte?",
+    "en": "Why does an effect run twice in development with StrictMode?"
+   },
+   "a": {
+    "it": "React monta, smonta e rimonta di proposito il componente per far emergere effetti senza pulizia corretta. Se l'effetto fa la pulizia (cleanup) il doppio avvio non crea problemi; in produzione non succede.",
+    "en": "React deliberately mounts, unmounts and remounts the component to expose effects with incorrect cleanup. If the effect cleans up properly the double run causes no problem; it does not happen in production."
+   }
+  }
+ ]
+}

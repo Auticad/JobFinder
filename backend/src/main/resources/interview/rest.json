@@ -1,0 +1,154 @@
+{
+ "topic": "rest",
+ "kind": "tech",
+ "title": {
+  "it": "API REST",
+  "en": "REST APIs"
+ },
+ "questions": [
+  {
+   "id": "rest-01",
+   "level": 1,
+   "q": {
+    "it": "Cos'è un'API REST?",
+    "en": "What is a REST API?"
+   },
+   "a": {
+    "it": "È un'interfaccia che espone risorse (utenti, ordini) identificate da URL e manipolate con i metodi HTTP, scambiando di solito JSON. Il server non conserva lo stato del client tra una richiesta e l'altra (stateless).",
+    "en": "It is an interface that exposes resources (users, orders) identified by URLs and manipulated with HTTP methods, usually exchanging JSON. The server does not keep client state between requests (stateless)."
+   }
+  },
+  {
+   "id": "rest-02",
+   "level": 1,
+   "q": {
+    "it": "A cosa servono i metodi GET, POST, PUT, PATCH e DELETE?",
+    "en": "What are the GET, POST, PUT, PATCH and DELETE methods for?"
+   },
+   "a": {
+    "it": "GET legge, POST crea, PUT sostituisce una risorsa intera, PATCH la modifica in parte, DELETE la elimina.",
+    "en": "GET reads, POST creates, PUT replaces a whole resource, PATCH changes part of it, DELETE removes it."
+   }
+  },
+  {
+   "id": "rest-03",
+   "level": 1,
+   "q": {
+    "it": "Quali codici di stato HTTP si usano più spesso e cosa significano?",
+    "en": "Which HTTP status codes are used most often and what do they mean?"
+   },
+   "a": {
+    "it": "200 OK, 201 Created, 204 No Content; 400 richiesta non valida, 401 non autenticato, 403 accesso vietato (autenticato ma senza permessi), 404 non trovato, 409 conflitto; 500 errore del server.",
+    "en": "200 OK, 201 Created, 204 No Content; 400 bad request, 401 unauthenticated, 403 forbidden (authenticated but not allowed), 404 not found, 409 conflict; 500 server error."
+   }
+  },
+  {
+   "id": "rest-04",
+   "level": 1,
+   "q": {
+    "it": "Come si disegnano gli URL di una API REST?",
+    "en": "How do you design the URLs of a REST API?"
+   },
+   "a": {
+    "it": "Con nomi di risorse al plurale e senza verbi: GET /utenti, GET /utenti/42, POST /utenti. Il verbo lo esprime il metodo HTTP. Le relazioni si annidano con misura: /utenti/42/ordini.",
+    "en": "With plural resource nouns and no verbs: GET /users, GET /users/42, POST /users. The HTTP method expresses the verb. Relations are nested sparingly: /users/42/orders."
+   }
+  },
+  {
+   "id": "rest-05",
+   "level": 2,
+   "q": {
+    "it": "Cosa significa che un metodo è idempotente? Quali lo sono?",
+    "en": "What does it mean for a method to be idempotent? Which ones are?"
+   },
+   "a": {
+    "it": "Ripetere la stessa richiesta più volte ha lo stesso effetto di farla una volta. GET, PUT e DELETE sono idempotenti; POST no (due POST creano due risorse). PATCH dipende da come è scritto.",
+    "en": "Repeating the same request several times has the same effect as doing it once. GET, PUT and DELETE are idempotent; POST is not (two POSTs create two resources). PATCH depends on how it is written."
+   }
+  },
+  {
+   "id": "rest-06",
+   "level": 2,
+   "q": {
+    "it": "Che differenza c'è tra PUT e PATCH?",
+    "en": "What is the difference between PUT and PATCH?"
+   },
+   "a": {
+    "it": "PUT invia la rappresentazione completa e sostituisce la risorsa. PATCH invia solo i campi da cambiare. Con PUT un campo omesso rischia di essere azzerato.",
+    "en": "PUT sends the complete representation and replaces the resource. PATCH sends only the fields to change. With PUT an omitted field risks being cleared."
+   }
+  },
+  {
+   "id": "rest-07",
+   "level": 2,
+   "q": {
+    "it": "Perché usare i DTO invece di esporre direttamente le entità?",
+    "en": "Why use DTOs instead of exposing entities directly?"
+   },
+   "a": {
+    "it": "Il DTO controlla cosa esce e cosa entra: non si espongono campi interni (password, id tecnici), si evitano riferimenti circolari e problemi di lazy loading, e il contratto dell'API non cambia ogni volta che cambia il database.",
+    "en": "A DTO controls what goes out and comes in: internal fields (passwords, technical ids) are not exposed, circular references and lazy-loading problems are avoided, and the API contract doesn't change whenever the database does."
+   }
+  },
+  {
+   "id": "rest-08",
+   "level": 2,
+   "q": {
+    "it": "Come si gestisce la paginazione di un elenco?",
+    "en": "How do you handle pagination of a list?"
+   },
+   "a": {
+    "it": "Con parametri come page e size (o cursore) e una risposta che contiene gli elementi e il totale. La paginazione va fatta nella query al database, non caricando tutto e tagliando in memoria.",
+    "en": "With parameters such as page and size (or a cursor) and a response containing the items and the total. Pagination must happen in the database query, not by loading everything and slicing in memory."
+   }
+  },
+  {
+   "id": "rest-09",
+   "level": 2,
+   "q": {
+    "it": "Che formato conviene dare agli errori di una API?",
+    "en": "What format should API errors have?"
+   },
+   "a": {
+    "it": "Un corpo JSON coerente per tutti gli errori, con codice di stato corretto, un messaggio leggibile e, per la validazione, l'elenco dei campi errati. Mai stack trace o dettagli interni al client.",
+    "en": "A consistent JSON body for all errors, with the right status code, a readable message and, for validation, the list of invalid fields. Never stack traces or internal details to the client."
+   }
+  },
+  {
+   "id": "rest-10",
+   "level": 2,
+   "q": {
+    "it": "Cos'è il CORS e perché blocca le richieste dal browser?",
+    "en": "What is CORS and why does it block browser requests?"
+   },
+   "a": {
+    "it": "Il browser impedisce a una pagina di leggere risposte da un'origine diversa (dominio, porta) a meno che il server non le consenta con intestazioni CORS. Va configurato sul server indicando le origini ammesse; non è una protezione per chi chiama da altri client.",
+    "en": "The browser stops a page from reading responses from a different origin (domain, port) unless the server allows it with CORS headers. It is configured on the server by listing allowed origins; it is not a protection against other kinds of clients."
+   }
+  },
+  {
+   "id": "rest-11",
+   "level": 3,
+   "q": {
+    "it": "Come si versiona una API senza rompere i client esistenti?",
+    "en": "How do you version an API without breaking existing clients?"
+   },
+   "a": {
+    "it": "Con la versione nell'URL (/v1/) o in un header, mantenendo la vecchia finché i client migrano. Aggiungere campi è compatibile; rimuoverli o cambiarne il significato no.",
+    "en": "With the version in the URL (/v1/) or a header, keeping the old one until clients migrate. Adding fields is compatible; removing them or changing their meaning is not."
+   }
+  },
+  {
+   "id": "rest-12",
+   "level": 3,
+   "q": {
+    "it": "Sessione o JWT: quali sono i compromessi?",
+    "en": "Session or JWT: what are the trade-offs?"
+   },
+   "a": {
+    "it": "La sessione sta sul server e si può invalidare subito, ma richiede stato condiviso se i server sono più di uno. Il JWT è autosufficiente e scala meglio, ma finché non scade non si revoca facilmente: servono scadenze brevi e, se serve, un refresh token.",
+    "en": "A session lives on the server and can be invalidated at once, but needs shared state when there are several servers. A JWT is self-contained and scales better, but until it expires it is hard to revoke: you need short lifetimes and, if needed, a refresh token."
+   }
+  }
+ ]
+}

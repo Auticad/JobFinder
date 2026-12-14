@@ -1,0 +1,202 @@
+{
+ "topic": "spring-boot",
+ "kind": "tech",
+ "title": {
+  "it": "Spring Boot",
+  "en": "Spring Boot"
+ },
+ "questions": [
+  {
+   "id": "spring-boot-01",
+   "level": 1,
+   "q": {
+    "it": "Cos'è Spring Boot e che problema risolve rispetto a Spring?",
+    "en": "What is Spring Boot and what problem does it solve compared to Spring?"
+   },
+   "a": {
+    "it": "È un modo di avviare applicazioni Spring con meno configurazione: dipendenze «starter», configurazione automatica in base a ciò che trova nel classpath, server (Tomcat) incorporato e un jar eseguibile.",
+    "en": "It is a way to start Spring applications with much less configuration: «starter» dependencies, auto-configuration based on what is on the classpath, an embedded server (Tomcat) and an executable jar."
+   }
+  },
+  {
+   "id": "spring-boot-02",
+   "level": 1,
+   "q": {
+    "it": "Cosa sono l'Inversion of Control e la Dependency Injection?",
+    "en": "What are Inversion of Control and Dependency Injection?"
+   },
+   "a": {
+    "it": "Invece di creare da sé le proprie dipendenze con new, una classe le riceve dal contenitore Spring, che crea e collega gli oggetti (bean). Il codice è meno accoppiato e più facile da testare.",
+    "en": "Instead of creating its own dependencies with new, a class receives them from the Spring container, which creates and wires the objects (beans). The code is less coupled and easier to test."
+   }
+  },
+  {
+   "id": "spring-boot-03",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra @Component, @Service, @Repository e @Controller?",
+    "en": "What is the difference between @Component, @Service, @Repository and @Controller?"
+   },
+   "a": {
+    "it": "Sono tutti stereotipi che registrano la classe come bean. @Service e @Controller esprimono il ruolo (logica, web); @Repository indica l'accesso ai dati e traduce le eccezioni di persistenza in quelle di Spring.",
+    "en": "They are all stereotypes that register the class as a bean. @Service and @Controller express the role (logic, web); @Repository marks data access and translates persistence exceptions into Spring's ones."
+   }
+  },
+  {
+   "id": "spring-boot-04",
+   "level": 1,
+   "q": {
+    "it": "@RestController o @Controller?",
+    "en": "@RestController or @Controller?"
+   },
+   "a": {
+    "it": "@RestController è @Controller più @ResponseBody: il valore di ritorno dei metodi viene scritto direttamente nella risposta (JSON). @Controller classico restituisce il nome di una vista, per esempio un template Thymeleaf.",
+    "en": "@RestController is @Controller plus @ResponseBody: method return values are written directly into the response (JSON). A classic @Controller returns a view name, for example a Thymeleaf template."
+   }
+  },
+  {
+   "id": "spring-boot-05",
+   "level": 1,
+   "q": {
+    "it": "A cosa servono @PathVariable, @RequestParam e @RequestBody?",
+    "en": "What are @PathVariable, @RequestParam and @RequestBody for?"
+   },
+   "a": {
+    "it": "@PathVariable legge un pezzo dell'URL (/utenti/{id}); @RequestParam legge un parametro di query (?page=2); @RequestBody converte il corpo JSON della richiesta in un oggetto.",
+    "en": "@PathVariable reads part of the URL (/users/{id}); @RequestParam reads a query parameter (?page=2); @RequestBody converts the JSON body of the request into an object."
+   }
+  },
+  {
+   "id": "spring-boot-06",
+   "level": 1,
+   "q": {
+    "it": "Come si configura un'applicazione Spring Boot? Cosa sono i profili?",
+    "en": "How do you configure a Spring Boot application? What are profiles?"
+   },
+   "a": {
+    "it": "Con application.properties o application.yml. I profili (dev, test, prod) permettono file e bean diversi per ambiente, attivati con spring.profiles.active. I segreti vanno nelle variabili d'ambiente, non nel repository.",
+    "en": "With application.properties or application.yml. Profiles (dev, test, prod) allow different files and beans per environment, activated with spring.profiles.active. Secrets belong in environment variables, not in the repository."
+   }
+  },
+  {
+   "id": "spring-boot-07",
+   "level": 2,
+   "q": {
+    "it": "Perché è preferibile l'iniezione tramite costruttore rispetto a @Autowired sui campi?",
+    "en": "Why is constructor injection preferable to field @Autowired?"
+   },
+   "a": {
+    "it": "Le dipendenze sono esplicite e obbligatorie, i campi possono essere final, la classe è istanziabile nei test senza Spring e non si può creare un oggetto in stato incompleto.",
+    "en": "Dependencies are explicit and mandatory, fields can be final, the class can be instantiated in tests without Spring, and an object can never be created in an incomplete state."
+   }
+  },
+  {
+   "id": "spring-boot-08",
+   "level": 2,
+   "q": {
+    "it": "Cos'è un repository Spring Data JPA e cosa offre?",
+    "en": "What is a Spring Data JPA repository and what does it offer?"
+   },
+   "a": {
+    "it": "È un'interfaccia (per esempio JpaRepository<Utente, Long>) di cui Spring genera l'implementazione: ha già save, findById, findAll, delete, paginazione e permette query derivate dal nome del metodo (findByEmail) o con @Query.",
+    "en": "It is an interface (for example JpaRepository<User, Long>) whose implementation Spring generates: it already has save, findById, findAll, delete, pagination, and supports queries derived from the method name (findByEmail) or with @Query."
+   }
+  },
+  {
+   "id": "spring-boot-09",
+   "level": 2,
+   "q": {
+    "it": "Cosa fa @Transactional e dove va messa?",
+    "en": "What does @Transactional do and where do you put it?"
+   },
+   "a": {
+    "it": "Esegue il metodo in una transazione: se tutto va bene fa commit, se c'è un'eccezione runtime fa rollback. Si mette di solito sui metodi del livello service. Chiamare un metodo @Transactional dallo stesso bean (this) non passa dal proxy e non ha effetto.",
+    "en": "It runs the method in a transaction: commit if all goes well, rollback on a runtime exception. It usually goes on service-layer methods. Calling a @Transactional method from the same bean (this) bypasses the proxy and has no effect."
+   }
+  },
+  {
+   "id": "spring-boot-10",
+   "level": 2,
+   "q": {
+    "it": "Come si validano i dati in ingresso?",
+    "en": "How do you validate incoming data?"
+   },
+   "a": {
+    "it": "Con Bean Validation: annotazioni come @NotBlank, @Email, @Size sui campi del DTO e @Valid sul parametro del controller. Se non passano, Spring lancia un'eccezione che si trasforma in risposta 400.",
+    "en": "With Bean Validation: annotations such as @NotBlank, @Email, @Size on DTO fields and @Valid on the controller parameter. If validation fails Spring throws an exception that becomes a 400 response."
+   }
+  },
+  {
+   "id": "spring-boot-11",
+   "level": 2,
+   "q": {
+    "it": "Come si gestiscono gli errori in modo centralizzato?",
+    "en": "How do you handle errors in a centralized way?"
+   },
+   "a": {
+    "it": "Con una classe @RestControllerAdvice con metodi @ExceptionHandler, che trasformano le eccezioni in risposte con lo stato HTTP corretto e un corpo JSON uniforme, senza try/catch in ogni controller.",
+    "en": "With a @RestControllerAdvice class with @ExceptionHandler methods, which turn exceptions into responses with the right HTTP status and a uniform JSON body, with no try/catch in every controller."
+   }
+  },
+  {
+   "id": "spring-boot-12",
+   "level": 2,
+   "q": {
+    "it": "Cos'è il problema N+1 con JPA e come si evita?",
+    "en": "What is the N+1 problem with JPA and how do you avoid it?"
+   },
+   "a": {
+    "it": "Caricando N entità e poi accedendo a una relazione lazy di ognuna, si eseguono 1 query più N query. Si evita con un JOIN FETCH, con @EntityGraph o con una query che legge solo i dati necessari (proiezione).",
+    "en": "Loading N entities and then touching a lazy relation on each produces 1 query plus N queries. Avoid it with JOIN FETCH, @EntityGraph, or a query that reads only the needed data (projection)."
+   }
+  },
+  {
+   "id": "spring-boot-13",
+   "level": 2,
+   "q": {
+    "it": "Come si testa un'applicazione Spring Boot? Che differenza c'è tra @SpringBootTest e @WebMvcTest?",
+    "en": "How do you test a Spring Boot application? What is the difference between @SpringBootTest and @WebMvcTest?"
+   },
+   "a": {
+    "it": "@SpringBootTest avvia l'intero contesto ed è adatto ai test di integrazione. @WebMvcTest carica solo il livello web, con i servizi simulati (@MockitoBean): più veloce, per testare controller, validazione e codici di risposta.",
+    "en": "@SpringBootTest starts the whole context and fits integration tests. @WebMvcTest loads only the web layer with mocked services (@MockitoBean): faster, for testing controllers, validation and response codes."
+   }
+  },
+  {
+   "id": "spring-boot-14",
+   "level": 3,
+   "q": {
+    "it": "Come funziona l'autenticazione con JWT in Spring Security?",
+    "en": "How does JWT authentication work in Spring Security?"
+   },
+   "a": {
+    "it": "Dopo il login il server firma un token con i dati dell'utente. A ogni richiesta il client lo invia nell'header Authorization e un filtro ne verifica firma e scadenza, popolando il SecurityContext. Il server resta stateless; i token vanno fatti scadere e il segreto protetto.",
+    "en": "After login the server signs a token with the user's data. On each request the client sends it in the Authorization header and a filter verifies its signature and expiry, populating the SecurityContext. The server stays stateless; tokens must expire and the secret must be protected."
+   }
+  },
+  {
+   "id": "spring-boot-15",
+   "level": 3,
+   "q": {
+    "it": "Che differenza c'è tra autenticazione e autorizzazione? Come si limita l'accesso a un endpoint?",
+    "en": "What is the difference between authentication and authorization? How do you restrict an endpoint?"
+   },
+   "a": {
+    "it": "Autenticazione: chi sei. Autorizzazione: cosa puoi fare. In Spring Security si configurano le regole nella SecurityFilterChain (requestMatchers con hasRole) o sul metodo con @PreAuthorize.",
+    "en": "Authentication: who you are. Authorization: what you may do. In Spring Security you set rules in the SecurityFilterChain (requestMatchers with hasRole) or on the method with @PreAuthorize."
+   }
+  },
+  {
+   "id": "spring-boot-16",
+   "level": 3,
+   "q": {
+    "it": "A cosa serve Spring Boot Actuator?",
+    "en": "What is Spring Boot Actuator for?"
+   },
+   "a": {
+    "it": "Espone endpoint operativi come /actuator/health e metriche, utili per monitoraggio, healthcheck di Docker o Kubernetes. In produzione vanno esposti solo quelli necessari e protetti.",
+    "en": "It exposes operational endpoints such as /actuator/health and metrics, useful for monitoring and Docker or Kubernetes health checks. In production expose only what is needed and protect it."
+   }
+  }
+ ]
+}

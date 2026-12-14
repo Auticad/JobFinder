@@ -122,6 +122,15 @@ public class AiService {
         return new AiResult(completion.text(), false, provider.id(), completion.model());
     }
 
+    /**
+     * Toglie dalla cache la risposta a una richiesta. Serve quando il chiamante scopre che il testo ricevuto non è
+     * utilizzabile: senza questo, ripetere la stessa richiesta restituirebbe all'infinito la stessa risposta inutile.
+     */
+    public void forget(long userId, AiRequest request) {
+        AiProvider provider = provider();
+        jdbc.update("DELETE FROM ai_cache WHERE cache_key = ?", cacheKey(userId, provider, request, PromptBuilder.build(request)));
+    }
+
     // ---------- interni ----------
 
     private AiProvider provider() {

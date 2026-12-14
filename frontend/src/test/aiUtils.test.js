@@ -43,6 +43,9 @@ describe('letterFileName', () => {
   it('ha un nome di riserva', () => {
     expect(letterFileName({})).toBe('lettera-presentazione.txt');
     expect(letterFileName(null)).toBe('lettera-presentazione.txt');
+    expect(letterFileName({ adCompany: 'Acme', kind: 'FOLLOW_UP' })).toBe('sollecito-acme.txt');
+    expect(letterFileName({ adCompany: 'Acme', kind: 'THANK_YOU' })).toBe('ringraziamento-acme.txt');
+    expect(letterFileName({ adCompany: 'Acme', kind: 'COVER' })).toBe('lettera-acme.txt');
   });
   it('limita la lunghezza', () => {
     expect(letterFileName({ adTitle: 'x'.repeat(300) }).length).toBeLessThanOrEqual(72);

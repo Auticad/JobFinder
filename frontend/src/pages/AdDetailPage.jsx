@@ -58,6 +58,9 @@ export default function AdDetailPage() {
           <Link className="button secondary" to={`/letters?ad=${ad.id}`}>
             ✉ Scrivi la lettera
           </Link>
+          <Link className="button secondary" to={`/cv-versions?ad=${ad.id}`}>
+            📝 Adatta il CV
+          </Link>
           <Link className="button secondary" to={`/evaluations?ad=${ad.id}`}>
             🎯 Valuta il CV
           </Link>

@@ -81,7 +81,7 @@ public class DashboardController {
                 (rs, i) -> new SourceCount(rs.getString("code"), rs.getString("name"), rs.getLong("n")), userId);
 
         Map<String, Long> applications = new LinkedHashMap<>();
-        for (String s : List.of("APPLIED", "INTERVIEW", "OFFER", "REJECTED")) applications.put(s, 0L);
+        for (String s : com.jobfinder.ads.AdStateService.STATUS_ORDER) applications.put(s, 0L);
         jdbc.query("""
                 SELECT application_status, COUNT(*) AS n FROM user_ad_states
                 WHERE user_id = ? AND application_status IS NOT NULL GROUP BY 1

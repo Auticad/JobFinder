@@ -26,6 +26,8 @@ import java.util.Map;
 public class NotificationService {
 
     static final int FAILURE_STREAK = 3;
+    /** Giorni senza novità dopo i quali una candidatura aperta risulta «ferma», se l'utente non sceglie altro. */
+    public static final int DEFAULT_STALLED_DAYS = 30;
     private static final int MAX_KEPT = 200;
 
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
@@ -156,9 +158,9 @@ public class NotificationService {
         return settingsFor(userId(username));
     }
 
-    NotificationSettings settingsFor(long userId) {
+    public NotificationSettings settingsFor(long userId) {
         Map<String, Object> row = jdbc.queryForMap("""
-                SELECT u.email, s.email_digest, s.digest_hour, s.email_failures, s.last_digest_at
+                SELECT u.email, s.email_digest, s.digest_hour, s.email_failures, s.last_digest_at, s.stalled_days, s.email_reminders
                 FROM users u LEFT JOIN user_notification_settings s ON s.user_id = u.id WHERE u.id = ?
                 """, userId);
         Timestamp last = (Timestamp) row.get("last_digest_at");
@@ -168,17 +170,25 @@ public class NotificationService {
                 row.get("email_failures") == null || (Boolean) row.get("email_failures"),
                 last == null ? null : last.toLocalDateTime(),
                 (String) row.get("email"),
-                mail.isSimulated());
+                mail.isSimulated(),
+                row.get("stalled_days") == null ? DEFAULT_STALLED_DAYS : ((Number) row.get("stalled_days")).intValue(),
+                row.get("email_reminders") == null || (Boolean) row.get("email_reminders"));
     }
 
     public NotificationSettings updateSettings(String username, NotificationSettingsUpdate u) {
         long userId = userId(username);
+        // i campi nuovi sono facoltativi: se il client non li manda si tiene il valore già salvato (o il predefinito)
         jdbc.update("""
-                INSERT INTO user_notification_settings (user_id, email_digest, digest_hour, email_failures, updated_at)
-                VALUES (?, ?, ?, ?, NOW())
+                INSERT INTO user_notification_settings (user_id, email_digest, digest_hour, email_failures, stalled_days, email_reminders, updated_at)
+                VALUES (?, ?, ?, ?, COALESCE(CAST(? AS SMALLINT), CAST(? AS SMALLINT)), COALESCE(CAST(? AS BOOLEAN), TRUE), NOW())
                 ON CONFLICT (user_id) DO UPDATE SET email_digest = EXCLUDED.email_digest,
-                    digest_hour = EXCLUDED.digest_hour, email_failures = EXCLUDED.email_failures, updated_at = NOW()
-                """, userId, u.emailDigest(), u.digestHour(), u.emailFailures());
+                    digest_hour = EXCLUDED.digest_hour, email_failures = EXCLUDED.email_failures,
+                    stalled_days = CASE WHEN CAST(? AS SMALLINT) IS NULL THEN user_notification_settings.stalled_days ELSE EXCLUDED.stalled_days END,
+                    email_reminders = CASE WHEN CAST(? AS BOOLEAN) IS NULL THEN user_notification_settings.email_reminders ELSE EXCLUDED.email_reminders END,
+                    updated_at = NOW()
+                """, userId, u.emailDigest(), u.digestHour(), u.emailFailures(),
+                u.stalledDays(), DEFAULT_STALLED_DAYS, u.emailReminders(),
+                u.stalledDays(), u.emailReminders());
         return settingsFor(userId);
     }
 

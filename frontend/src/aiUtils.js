@@ -28,8 +28,10 @@ export function letterFileName(letter) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 60);
-  return `lettera-${base || 'presentazione'}.txt`;
+  const prefix = { FOLLOW_UP: 'sollecito', THANK_YOU: 'ringraziamento' }[letter?.kind] ?? 'lettera';
+  return `${prefix}-${base || 'presentazione'}.txt`;
 }
 
 export const LETTER_LANGUAGES = { it: 'Italiano', en: 'Inglese' };
+export const LETTER_KINDS = { COVER: 'Lettera di presentazione', FOLLOW_UP: 'Sollecito', THANK_YOU: 'Ringraziamento dopo il colloquio' };
 export const LETTER_TONES = { FORMAL: 'Formale e sobrio', DIRECT: 'Diretto e concreto', WARM: 'Cordiale ma professionale' };

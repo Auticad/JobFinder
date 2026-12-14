@@ -1,0 +1,94 @@
+{
+ "topic": "embedding",
+ "kind": "tech",
+ "title": {
+  "it": "Embedding e database vettoriali",
+  "en": "Embeddings and vector databases"
+ },
+ "questions": [
+  {
+   "id": "embedding-01",
+   "level": 1,
+   "q": {
+    "it": "Cos'è un embedding?",
+    "en": "What is an embedding?"
+   },
+   "a": {
+    "it": "È un vettore di numeri che rappresenta il significato di un testo (o di un'immagine). Testi dal significato simile hanno vettori vicini, quindi si può cercare per significato e non solo per parole identiche.",
+    "en": "It is a vector of numbers representing the meaning of a text (or an image). Texts with similar meaning have nearby vectors, so you can search by meaning and not only by identical words."
+   }
+  },
+  {
+   "id": "embedding-02",
+   "level": 2,
+   "q": {
+    "it": "Come si misura la somiglianza tra due embedding?",
+    "en": "How do you measure the similarity between two embeddings?"
+   },
+   "a": {
+    "it": "Di solito con la similarità del coseno, che misura l'angolo tra i vettori (1 = stessa direzione); si usano anche la distanza euclidea e il prodotto scalare. La metrica va scelta in accordo con il modello di embedding.",
+    "en": "Usually with cosine similarity, which measures the angle between vectors (1 = same direction); Euclidean distance and dot product are also used. The metric should match the embedding model."
+   }
+  },
+  {
+   "id": "embedding-03",
+   "level": 2,
+   "q": {
+    "it": "Cos'è un database vettoriale? Fai qualche esempio.",
+    "en": "What is a vector database? Give some examples."
+   },
+   "a": {
+    "it": "È un database ottimizzato per salvare vettori e trovare i più vicini a uno dato. Esempi: PostgreSQL con l'estensione pgvector, Qdrant, Pinecone. Salva anche il testo originale e i metadati (fonte, data) per filtrare.",
+    "en": "It is a database optimized to store vectors and find the nearest ones to a given vector. Examples: PostgreSQL with the pgvector extension, Qdrant, Pinecone. It also stores the original text and metadata (source, date) for filtering."
+   }
+  },
+  {
+   "id": "embedding-04",
+   "level": 2,
+   "q": {
+    "it": "Perché la domanda e i documenti vanno trasformati con lo stesso modello di embedding?",
+    "en": "Why must the question and the documents use the same embedding model?"
+   },
+   "a": {
+    "it": "Ogni modello crea il proprio spazio vettoriale, con una certa dimensione: vettori di modelli diversi non sono confrontabili. Se si cambia modello bisogna ricalcolare gli embedding di tutti i documenti.",
+    "en": "Each model builds its own vector space, with a given dimension: vectors from different models are not comparable. If you change model you must recompute the embeddings of all documents."
+   }
+  },
+  {
+   "id": "embedding-05",
+   "level": 3,
+   "q": {
+    "it": "Perché i database vettoriali usano indici approssimati (come HNSW)?",
+    "en": "Why do vector databases use approximate indexes (such as HNSW)?"
+   },
+   "a": {
+    "it": "Confrontare la domanda con tutti i vettori diventa lento con molti dati. Gli indici ANN, come HNSW, trovano i vicini molto più in fretta ma in modo approssimato: si accetta di perdere qualche risultato esatto in cambio di velocità, regolando i parametri.",
+    "en": "Comparing the query to every vector gets slow with lots of data. ANN indexes, like HNSW, find neighbors much faster but approximately: you accept missing some exact results in exchange for speed, tuning the parameters."
+   }
+  },
+  {
+   "id": "embedding-06",
+   "level": 3,
+   "q": {
+    "it": "Cos'è la ricerca ibrida e quando conviene rispetto alla sola ricerca vettoriale?",
+    "en": "What is hybrid search and when is it better than vector search alone?"
+   },
+   "a": {
+    "it": "Unisce la ricerca per significato (vettori) a quella per parole chiave (full-text), combinando i punteggi. Conviene quando contano termini esatti come codici, sigle o nomi, che gli embedding possono trascurare.",
+    "en": "It combines meaning-based search (vectors) with keyword search (full-text), merging the scores. It is better when exact terms such as codes, acronyms or names matter, which embeddings may overlook."
+   }
+  },
+  {
+   "id": "embedding-07",
+   "level": 3,
+   "q": {
+    "it": "A cosa servono i metadati e i filtri nella ricerca vettoriale?",
+    "en": "What are metadata and filters for in vector search?"
+   },
+   "a": {
+    "it": "Ogni chunk ha attributi (documento, lingua, autore, permessi). Filtrando prima o durante la ricerca si restringe il campo e, soprattutto, si fa rispettare chi può vedere cosa: un utente non deve ricevere chunk di documenti a cui non ha accesso.",
+    "en": "Each chunk has attributes (document, language, author, permissions). Filtering before or during search narrows the field and, above all, enforces who may see what: a user must not receive chunks from documents they cannot access."
+   }
+  }
+ ]
+}

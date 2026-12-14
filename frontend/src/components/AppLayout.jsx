@@ -1,9 +1,26 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import NotificationBell from './NotificationBell.jsx';
 
 export default function AppLayout() {
   const { user, logout } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  // Su schermi stretti il menu è a scomparsa: si chiude cambiando pagina o premendo Esc
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   return (
     <div className="app-shell">
@@ -11,8 +28,21 @@ export default function AppLayout() {
         <div className="brand">
           <span className="brand-mark">J</span> JobFinder
           <NotificationBell />
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="menu-principale"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span aria-hidden>{menuOpen ? '✕' : '☰'}</span> Menu
+          </button>
         </div>
-        <nav className="nav">
+        <nav className={`nav${menuOpen ? ' open' : ''}`} id="menu-principale" aria-label="Menu principale"
+          onClick={(e) => {
+            if (e.target.closest('a')) setMenuOpen(false);
+          }}
+        >
           <NavLink to="/dashboard">
             <span aria-hidden>📊</span> Panoramica
           </NavLink>
@@ -28,8 +58,17 @@ export default function AppLayout() {
           <NavLink to="/candidate">
             <span aria-hidden>📄</span> CV e profilo
           </NavLink>
+          <NavLink to="/cv-versions">
+            <span aria-hidden>📝</span> CV adattati
+          </NavLink>
           <NavLink to="/letters">
             <span aria-hidden>✉️</span> Lettere
+          </NavLink>
+          <NavLink to="/training">
+            <span aria-hidden>🎤</span> Allenamento
+          </NavLink>
+          <NavLink to="/simulation">
+            <span aria-hidden>🎬</span> Simulazione colloquio
           </NavLink>
           <NavLink to="/ranking">
             <span aria-hidden>🏆</span> Classifica
@@ -52,7 +91,7 @@ export default function AppLayout() {
             </>
           )}
         </nav>
-        <div className="sidebar-user">
+        <div className={`sidebar-user${menuOpen ? ' open' : ''}`}>
           <Link to="/profile" className="sidebar-user-name" title="Il mio profilo">
             {[user.firstName, user.lastName].filter(Boolean).join(' ') || user.username}
           </Link>

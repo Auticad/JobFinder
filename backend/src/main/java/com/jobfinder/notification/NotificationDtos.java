@@ -19,11 +19,19 @@ public final class NotificationDtos {
 
     /** Preferenze dell'utente; mailSimulated dice se le email finiscono in Mailpit. */
     public record NotificationSettings(boolean emailDigest, int digestHour, boolean emailFailures,
-                                       LocalDateTime lastDigestAt, String email, boolean mailSimulated) {}
+                                       LocalDateTime lastDigestAt, String email, boolean mailSimulated,
+                                       int stalledDays, boolean emailReminders) {}
 
+    /**
+     * stalledDays: giorni senza novità dopo i quali una candidatura aperta è «ferma» (0 = nessun avviso);
+     * emailReminders: promemoria di colloquio e candidature ferme anche per email. I due campi sono facoltativi:
+     * se mancano restano quelli di prima.
+     */
     public record NotificationSettingsUpdate(@NotNull Boolean emailDigest,
                                              @NotNull @Min(0) @Max(23) Integer digestHour,
-                                             @NotNull Boolean emailFailures) {}
+                                             @NotNull Boolean emailFailures,
+                                             @Min(0) @Max(365) Integer stalledDays,
+                                             Boolean emailReminders) {}
 
     public record DigestResult(boolean sent, int ads, int robots, boolean simulated, String message) {}
 }

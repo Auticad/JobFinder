@@ -1,0 +1,382 @@
+{
+ "topic": "hr",
+ "kind": "hr",
+ "title": {
+  "it": "Colloquio HR",
+  "en": "HR interview"
+ },
+ "questions": [
+  {
+   "id": "hr-01",
+   "level": 1,
+   "q": {
+    "it": "Parlami di te.",
+    "en": "Tell me about yourself."
+   },
+   "a": {
+    "it": "Un minuto e mezzo, in tre tempi: da dove vieni (studi o esperienze rilevanti), cosa fai oggi e cosa hai imparato di recente, perché questo ruolo. Niente vita privata, niente cronologia completa.",
+    "en": "A minute and a half in three beats: where you come from (relevant studies or experience), what you do now and what you recently learned, why this role. No private life, no full chronology."
+   }
+  },
+  {
+   "id": "hr-02",
+   "level": 1,
+   "q": {
+    "it": "Perché vuoi lavorare in questa azienda?",
+    "en": "Why do you want to work at this company?"
+   },
+   "a": {
+    "it": "Mostra di esserti informato: prodotto, settore, tecnologie, valori. Collega ciò che hai letto a ciò che vuoi imparare o portare. Evita risposte valide per qualsiasi azienda («è un'azienda importante»).",
+    "en": "Show you did your homework: product, sector, technologies, values. Connect what you read to what you want to learn or bring. Avoid answers that fit any company («it's a big company»)."
+   }
+  },
+  {
+   "id": "hr-03",
+   "level": 1,
+   "q": {
+    "it": "Perché ti sei candidato per questo ruolo?",
+    "en": "Why did you apply for this role?"
+   },
+   "a": {
+    "it": "Collega due o tre requisiti dell'annuncio a cose concrete che hai fatto (un progetto, un corso, un tirocinio). Aggiungi cosa ti attira del ruolo, non solo cosa ti aspetti dall'azienda.",
+    "en": "Link two or three requirements from the ad to concrete things you have done (a project, a course, an internship). Add what attracts you to the role, not just what you expect from the company."
+   }
+  },
+  {
+   "id": "hr-04",
+   "level": 1,
+   "q": {
+    "it": "Quali sono i tuoi punti di forza?",
+    "en": "What are your strengths?"
+   },
+   "a": {
+    "it": "Scegline due o tre pertinenti al ruolo e per ognuno porta un esempio breve e verificabile. «Sono preciso» senza un fatto non convince; «ho trovato e corretto un errore nei dati prima della consegna» sì.",
+    "en": "Pick two or three relevant to the role and give a short, verifiable example for each. «I'm precise» with no fact is unconvincing; «I found and fixed a data error before delivery» is."
+   }
+  },
+  {
+   "id": "hr-05",
+   "level": 1,
+   "q": {
+    "it": "Quali sono i tuoi punti deboli?",
+    "en": "What are your weaknesses?"
+   },
+   "a": {
+    "it": "Indica un limite reale, non decisivo per il ruolo, e soprattutto cosa fai per migliorarlo. Evita i falsi difetti («sono troppo perfezionista») e quelli che escludono dal ruolo.",
+    "en": "Name a real limit that is not decisive for the role, and above all what you are doing to improve it. Avoid fake flaws («I'm too much of a perfectionist») and ones that rule you out for the role."
+   }
+  },
+  {
+   "id": "hr-06",
+   "level": 1,
+   "q": {
+    "it": "Dove ti vedi tra cinque anni?",
+    "en": "Where do you see yourself in five years?"
+   },
+   "a": {
+    "it": "Parla di crescita di competenze e responsabilità coerenti con il ruolo (da junior a figura autonoma, specializzazione), non di titoli precisi. L'obiettivo è mostrare impegno e realismo.",
+    "en": "Talk about growing skills and responsibility consistent with the role (from junior to autonomous, specialization), not exact titles. The aim is to show commitment and realism."
+   }
+  },
+  {
+   "id": "hr-07",
+   "level": 1,
+   "q": {
+    "it": "Quando saresti disponibile a iniziare?",
+    "en": "When could you start?"
+   },
+   "a": {
+    "it": "Rispondi con una data o con il preavviso reale del contratto attuale, senza promettere ciò che non puoi mantenere. Se sei libero, dillo; se hai un preavviso, indica quanto dura.",
+    "en": "Answer with a date or the real notice period of your current contract, without promising what you can't keep. If you are free, say so; if you have a notice period, state how long it is."
+   }
+  },
+  {
+   "id": "hr-08",
+   "level": 1,
+   "q": {
+    "it": "Hai domande per noi?",
+    "en": "Do you have any questions for us?"
+   },
+   "a": {
+    "it": "Sì, sempre. Chiedi com'è fatta una giornata tipo, come si organizza il team, come avviene l'inserimento di un junior, quali sono le prime priorità. Non iniziare dallo stipendio o dalle ferie.",
+    "en": "Yes, always. Ask what a typical day looks like, how the team is organized, how a junior is onboarded, what the first priorities are. Don't start with salary or vacation."
+   }
+  },
+  {
+   "id": "hr-09",
+   "level": 2,
+   "q": {
+    "it": "Raccontami di un errore che hai fatto e cosa hai imparato.",
+    "en": "Tell me about a mistake you made and what you learned."
+   },
+   "a": {
+    "it": "Usa il metodo STAR (Situazione, Compito, Azione, Risultato). Scegli un errore vero e non grave, spiega come lo hai scoperto e corretto e cosa fai ora per non ripeterlo. Evita di dare la colpa ad altri.",
+    "en": "Use the STAR method (Situation, Task, Action, Result). Pick a real, not catastrophic mistake, explain how you found and fixed it and what you now do to avoid repeating it. Don't blame others."
+   }
+  },
+  {
+   "id": "hr-10",
+   "level": 2,
+   "q": {
+    "it": "Descrivi una situazione in cui hai avuto un conflitto con un collega.",
+    "en": "Describe a situation where you had a conflict with a colleague."
+   },
+   "a": {
+    "it": "Descrivi il fatto in modo neutro, cosa hai fatto per capire il punto di vista dell'altro e come lo avete risolto. L'enfasi è sul dialogo e sul risultato, non sul chi aveva ragione.",
+    "en": "Describe the facts neutrally, what you did to understand the other person's point of view and how you resolved it. The emphasis is on dialogue and outcome, not on who was right."
+   }
+  },
+  {
+   "id": "hr-11",
+   "level": 2,
+   "q": {
+    "it": "Come lavori sotto pressione o con scadenze strette?",
+    "en": "How do you work under pressure or tight deadlines?"
+   },
+   "a": {
+    "it": "Spiega il tuo metodo: stabilire priorità, spezzare il lavoro, comunicare presto se una scadenza è a rischio. Porta un caso reale in cui hai consegnato in tempo o rinegoziato in modo chiaro.",
+    "en": "Explain your method: set priorities, break work down, communicate early if a deadline is at risk. Bring a real case where you delivered on time or renegotiated clearly."
+   }
+  },
+  {
+   "id": "hr-12",
+   "level": 2,
+   "q": {
+    "it": "Come organizzi il lavoro quando hai più cose da fare insieme?",
+    "en": "How do you organize your work when you have several things to do at once?"
+   },
+   "a": {
+    "it": "Descrivi un criterio (urgenza e impatto), uno strumento semplice (lista, kanban) e il confronto con chi ti assegna il lavoro quando le priorità si scontrano. Non dire «faccio tutto»: scegliere è parte del lavoro.",
+    "en": "Describe a criterion (urgency and impact), a simple tool (list, kanban) and checking with whoever assigns the work when priorities clash. Don't say «I do everything»: choosing is part of the job."
+   }
+  },
+  {
+   "id": "hr-13",
+   "level": 2,
+   "q": {
+    "it": "Come impari una tecnologia nuova?",
+    "en": "How do you learn a new technology?"
+   },
+   "a": {
+    "it": "Descrivi un percorso concreto: documentazione ufficiale, un piccolo progetto pratico, un confronto con chi ne sa di più. Un esempio recente (un progetto con Spring Boot o Docker) vale più di una dichiarazione generica.",
+    "en": "Describe a concrete path: official documentation, a small hands-on project, asking someone more experienced. A recent example (a project with Spring Boot or Docker) is worth more than a generic statement."
+   }
+  },
+  {
+   "id": "hr-14",
+   "level": 2,
+   "q": {
+    "it": "Qual è il progetto di cui sei più orgoglioso?",
+    "en": "What is the project you are proudest of?"
+   },
+   "a": {
+    "it": "Scegli un progetto di cui conosci ogni parte: obiettivo, scelte tecniche e perché, difficoltà incontrate, risultato. Se è su GitHub, citalo: il selezionatore può guardarlo.",
+    "en": "Choose a project you know inside out: goal, technical choices and why, difficulties met, result. If it is on GitHub, mention it: the interviewer can look at it."
+   }
+  },
+  {
+   "id": "hr-15",
+   "level": 2,
+   "q": {
+    "it": "Come reagisci a un feedback negativo?",
+    "en": "How do you react to negative feedback?"
+   },
+   "a": {
+    "it": "Ascolti senza difenderti, chiedi esempi concreti, ringrazi e decidi cosa cambiare. Racconta un caso in cui un feedback ti ha fatto migliorare qualcosa di misurabile.",
+    "en": "You listen without getting defensive, ask for concrete examples, say thanks and decide what to change. Tell about a case where feedback made you improve something measurable."
+   }
+  },
+  {
+   "id": "hr-16",
+   "level": 2,
+   "q": {
+    "it": "Come lavori in team? Che ruolo hai di solito?",
+    "en": "How do you work in a team? What role do you usually take?"
+   },
+   "a": {
+    "it": "Descrivi come comunichi (aggiornamenti, richieste di aiuto), come gestisci il codice o il lavoro condiviso (revisioni, branch) e un esempio in cui il risultato è stato del gruppo. Evita di presentarti solo come «individualista» o solo come «leader».",
+    "en": "Describe how you communicate (updates, asking for help), how you handle shared code or work (reviews, branches) and an example where the result belonged to the group. Avoid presenting yourself only as «individualist» or only as «leader»."
+   }
+  },
+  {
+   "id": "hr-17",
+   "level": 2,
+   "q": {
+    "it": "Cosa fai quando non riesci a risolvere un problema tecnico?",
+    "en": "What do you do when you can't solve a technical problem?"
+   },
+   "a": {
+    "it": "Mostra un metodo: riprodurre l'errore, leggere il messaggio con calma, isolare il problema, cercare nella documentazione, e dopo un tempo ragionevole chiedere aiuto portando ciò che hai già provato. Chiedere non è un difetto, aspettare ore in silenzio sì.",
+    "en": "Show a method: reproduce the error, read the message calmly, isolate the problem, search the documentation, and after a reasonable time ask for help bringing what you already tried. Asking is not a flaw; waiting silently for hours is."
+   }
+  },
+  {
+   "id": "hr-18",
+   "level": 2,
+   "q": {
+    "it": "Come spiegheresti un concetto tecnico a una persona non tecnica?",
+    "en": "How would you explain a technical concept to a non-technical person?"
+   },
+   "a": {
+    "it": "Parti dal problema che risolve, usa un paragone quotidiano, evita la sigla, controlla se è chiaro. Fai un esempio rapido su un tema che conosci (cos'è un'API: il cameriere tra cliente e cucina).",
+    "en": "Start from the problem it solves, use an everyday comparison, avoid the acronym, check it's clear. Give a quick example on a topic you know (what an API is: the waiter between customer and kitchen)."
+   }
+  },
+  {
+   "id": "hr-19",
+   "level": 2,
+   "q": {
+    "it": "Perché lasci il tuo lavoro attuale?",
+    "en": "Why are you leaving your current job?"
+   },
+   "a": {
+    "it": "Parla in positivo di ciò che cerchi (crescita, nuove competenze), mai male del datore di lavoro attuale. Mantieni la risposta breve e coerente con il ruolo a cui ti candidi.",
+    "en": "Talk positively about what you are looking for (growth, new skills), never badly about your current employer. Keep the answer short and consistent with the role you apply for."
+   }
+  },
+  {
+   "id": "hr-20",
+   "level": 2,
+   "q": {
+    "it": "Hai un background diverso da quello richiesto: perché dovremmo scegliere te?",
+    "en": "You have a different background from the one required: why should we choose you?"
+   },
+   "a": {
+    "it": "Trasforma il percorso in un valore: competenze trasversali maturate (gestione di persone, responsabilità, orientamento ai risultati) più la prova concreta della tua preparazione tecnica (corsi, progetti, repository). Riconosci ciò che devi ancora imparare e come lo stai facendo.",
+    "en": "Turn the path into value: transferable skills built (managing people, responsibility, results orientation) plus concrete proof of your technical preparation (courses, projects, repository). Acknowledge what you still have to learn and how you are doing it."
+   }
+  },
+  {
+   "id": "hr-21",
+   "level": 2,
+   "q": {
+    "it": "Quali sono le tue aspettative economiche?",
+    "en": "What are your salary expectations?"
+   },
+   "a": {
+    "it": "Informati prima sulle fasce di mercato per ruolo, esperienza e zona, e rispondi con un intervallo ragionevole, dichiarando che sei aperto a valutare il pacchetto complessivo (formazione, orario, benefit). Se possibile, chiedi prima la fascia prevista dall'azienda.",
+    "en": "Research market ranges for the role, experience and area beforehand, and answer with a reasonable range, saying you are open to evaluating the whole package (training, hours, benefits). If possible, ask for the company's range first."
+   }
+  },
+  {
+   "id": "hr-22",
+   "level": 2,
+   "q": {
+    "it": "Come ti aggiorni sulle novità del settore?",
+    "en": "How do you keep up with industry news?"
+   },
+   "a": {
+    "it": "Cita fonti e abitudini reali: documentazione ufficiale, blog o newsletter che segui, progetti personali con tecnologie nuove, community. Meglio due fonti vere che un elenco lungo.",
+    "en": "Name real sources and habits: official documentation, blogs or newsletters you follow, personal projects with new technologies, communities. Two genuine sources beat a long list."
+   }
+  },
+  {
+   "id": "hr-23",
+   "level": 2,
+   "q": {
+    "it": "Preferisci lavorare da solo o in gruppo? E in smart working o in ufficio?",
+    "en": "Do you prefer working alone or in a group? And remote or in the office?"
+   },
+   "a": {
+    "it": "Rispondi con onestà ma con flessibilità: entrambe le modalità hanno vantaggi e sai lavorare bene in tutte e due. Se hai esperienza di lavoro da remoto, cita come ti organizzi e come mantieni il contatto con il team.",
+    "en": "Answer honestly but flexibly: both modes have advantages and you work well in either. If you have remote experience, say how you organize yourself and stay in touch with the team."
+   }
+  },
+  {
+   "id": "hr-24",
+   "level": 3,
+   "q": {
+    "it": "Raccontami di un fallimento o di un progetto che non è andato come previsto.",
+    "en": "Tell me about a failure or a project that did not go as planned."
+   },
+   "a": {
+    "it": "Metodo STAR con onestà sulle tue responsabilità: cosa è andato storto, cosa hai deciso tu, cosa cambieresti. Il selezionatore cerca consapevolezza e capacità di imparare, non la storia perfetta.",
+    "en": "STAR method, honest about your own responsibility: what went wrong, what you decided, what you would change. The interviewer looks for awareness and ability to learn, not the perfect story."
+   }
+  },
+  {
+   "id": "hr-25",
+   "level": 3,
+   "q": {
+    "it": "Hai ricevuto un'altra offerta: come ti comporti?",
+    "en": "You received another offer: how do you handle it?"
+   },
+   "a": {
+    "it": "Con trasparenza e senza pressioni: confermi l'interesse per questo ruolo, spieghi che hai altri colloqui e chiedi i tempi della loro decisione. Non inventare offerte né usare la risposta come arma di trattativa.",
+    "en": "With transparency and no pressure: confirm your interest in this role, explain you have other interviews and ask about their decision timeline. Don't invent offers or use the answer as a bargaining weapon."
+   }
+  },
+  {
+   "id": "hr-26",
+   "level": 3,
+   "q": {
+    "it": "Cosa faresti se ti accorgessi di un errore di un collega più esperto?",
+    "en": "What would you do if you noticed a mistake by a more experienced colleague?"
+   },
+   "a": {
+    "it": "Verifica di aver capito bene, poi segnalalo in privato, con rispetto e con i fatti (il dato, il test), lasciando a lui la possibilità di rispondere. Se il rischio è alto o non c'è risposta, coinvolgi chi coordina il lavoro.",
+    "en": "Check you understood correctly, then raise it privately, respectfully and with facts (the data, the test), letting them respond. If the risk is high or there is no reply, involve whoever coordinates the work."
+   }
+  },
+  {
+   "id": "hr-27",
+   "level": 3,
+   "q": {
+    "it": "Come gestiresti dati riservati o personali di clienti?",
+    "en": "How would you handle confidential or personal customer data?"
+   },
+   "a": {
+    "it": "Con il principio del minimo necessario: accedi solo a ciò che serve, non copi dati in strumenti non autorizzati, non condividi credenziali, segnali subito eventuali incidenti. Conosci almeno l'esistenza del GDPR e la regola di base che i dati personali vanno protetti.",
+    "en": "With the principle of least necessary access: access only what you need, don't copy data into unauthorized tools, don't share credentials, report incidents immediately. Know at least that the GDPR exists and the basic rule that personal data must be protected."
+   }
+  },
+  {
+   "id": "hr-28",
+   "level": 3,
+   "q": {
+    "it": "Ti viene chiesto di consegnare una cosa in un tempo che ritieni impossibile: cosa fai?",
+    "en": "You are asked to deliver something in a time you think is impossible: what do you do?"
+   },
+   "a": {
+    "it": "Non dire di sì per compiacere né un no secco: stima il lavoro, mostra cosa è possibile nei tempi (ad esempio una versione ridotta) e cosa richiede più tempo, e chiedi quale priorità scegliere. Comunicare presto è parte della soluzione.",
+    "en": "Neither a people-pleasing yes nor a flat no: estimate the work, show what is possible in the time (for example a reduced version) and what needs more time, and ask which priority to choose. Communicating early is part of the solution."
+   }
+  },
+  {
+   "id": "hr-29",
+   "level": 3,
+   "q": {
+    "it": "Perché dovremmo assumere te e non un altro candidato?",
+    "en": "Why should we hire you and not another candidate?"
+   },
+   "a": {
+    "it": "Non confrontarti con gli altri: riassumi in tre punti perché sei adatto (requisiti coperti con esempi, motivazione, capacità di imparare in fretta). Finisci con ciò che porteresti nei primi mesi.",
+    "en": "Don't compare yourself with others: sum up in three points why you fit (requirements covered with examples, motivation, ability to learn fast). End with what you would bring in the first months."
+   }
+  },
+  {
+   "id": "hr-30",
+   "level": 3,
+   "q": {
+    "it": "C'è qualcosa nel tuo CV che vuoi chiarire, per esempio un periodo di pausa?",
+    "en": "Is there anything on your CV you want to clarify, for example a gap?"
+   },
+   "a": {
+    "it": "Rispondi in modo breve, sincero e orientato al futuro: cosa è successo in una frase, cosa hai fatto di utile nel frattempo (studio, progetti) e perché sei pronto adesso. Non servono giustificazioni lunghe né dettagli personali.",
+    "en": "Answer briefly, honestly and future-focused: what happened in one sentence, what useful things you did meanwhile (study, projects) and why you are ready now. No long justifications or personal details needed."
+   }
+  },
+  {
+   "id": "hr-31",
+   "level": 3,
+   "q": {
+    "it": "Cosa ti motiva a lavorare?",
+    "en": "What motivates you to work?"
+   },
+   "a": {
+    "it": "Sii specifico e vero: imparare, risolvere problemi concreti, vedere un prodotto usato dalle persone, lavorare con un buon team. Una motivazione credibile e collegata al ruolo vale più di una elencazione di valori.",
+    "en": "Be specific and truthful: learning, solving concrete problems, seeing a product used by people, working with a good team. A credible motivation tied to the role beats a list of values."
+   }
+  }
+ ]
+}

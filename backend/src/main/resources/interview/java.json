@@ -1,0 +1,262 @@
+{
+ "topic": "java",
+ "kind": "tech",
+ "title": {
+  "it": "Java",
+  "en": "Java"
+ },
+ "questions": [
+  {
+   "id": "java-01",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra JDK, JRE e JVM?",
+    "en": "What is the difference between the JDK, JRE and JVM?"
+   },
+   "a": {
+    "it": "La JVM esegue il bytecode. Il JRE è la JVM più le librerie standard necessarie a far girare i programmi. Il JDK include il JRE e gli strumenti per sviluppare, come il compilatore javac.",
+    "en": "The JVM runs bytecode. The JRE is the JVM plus the standard libraries needed to run programs. The JDK contains the JRE plus development tools such as the javac compiler."
+   }
+  },
+  {
+   "id": "java-02",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra tipi primitivi e classi wrapper (int e Integer)?",
+    "en": "What is the difference between primitive types and wrapper classes (int vs Integer)?"
+   },
+   "a": {
+    "it": "I primitivi (int, double, boolean…) contengono direttamente il valore e non possono essere null. I wrapper sono oggetti: servono nelle collezioni e nei generics, possono essere null. Il passaggio automatico dall'uno all'altro si chiama autoboxing.",
+    "en": "Primitives (int, double, boolean…) hold the value directly and cannot be null. Wrappers are objects: they are needed in collections and generics and can be null. The automatic conversion between them is called autoboxing."
+   }
+  },
+  {
+   "id": "java-03",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra == ed equals()?",
+    "en": "What is the difference between == and equals()?"
+   },
+   "a": {
+    "it": "Con gli oggetti == confronta i riferimenti (sono lo stesso oggetto in memoria?), equals() confronta il contenuto, se la classe lo ridefinisce. Per le stringhe si usa sempre equals().",
+    "en": "With objects, == compares references (is it the same object in memory?), while equals() compares content, if the class overrides it. For strings you should always use equals()."
+   }
+  },
+  {
+   "id": "java-04",
+   "level": 1,
+   "q": {
+    "it": "Cosa significa che String è immutabile? Quando conviene StringBuilder?",
+    "en": "What does it mean that String is immutable? When should you use StringBuilder?"
+   },
+   "a": {
+    "it": "Una volta creata, una String non cambia: ogni modifica produce un nuovo oggetto. Questo la rende sicura da condividere. Nei cicli con molte concatenazioni conviene StringBuilder, che modifica lo stesso buffer.",
+    "en": "Once created, a String never changes: every modification creates a new object, which makes it safe to share. In loops with many concatenations StringBuilder is better, because it changes the same buffer."
+   }
+  },
+  {
+   "id": "java-05",
+   "level": 1,
+   "q": {
+    "it": "Cos'è l'incapsulamento e come si ottiene in Java?",
+    "en": "What is encapsulation and how do you achieve it in Java?"
+   },
+   "a": {
+    "it": "È nascondere lo stato interno di un oggetto ed esporre solo i metodi necessari. Si ottiene con campi private e metodi pubblici (getter, setter o metodi di dominio) che possono validare i dati.",
+    "en": "It means hiding an object's internal state and exposing only the necessary methods. You get it with private fields and public methods (getters, setters or domain methods) that can validate the data."
+   }
+  },
+  {
+   "id": "java-06",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra classe astratta e interfaccia?",
+    "en": "What is the difference between an abstract class and an interface?"
+   },
+   "a": {
+    "it": "La classe astratta può avere stato (campi) e codice condiviso, ma una classe ne estende una sola. L'interfaccia definisce un contratto, una classe ne può implementare molte; dal Java 8 può avere anche metodi default e static.",
+    "en": "An abstract class can hold state (fields) and shared code, but a class extends only one. An interface defines a contract and a class can implement many; since Java 8 it can also have default and static methods."
+   }
+  },
+  {
+   "id": "java-07",
+   "level": 1,
+   "q": {
+    "it": "Cosa significa static?",
+    "en": "What does static mean?"
+   },
+   "a": {
+    "it": "Un membro static appartiene alla classe e non alla singola istanza: esiste una sola copia, si usa senza creare oggetti (Math.max). Un metodo static non può usare direttamente i campi di istanza.",
+    "en": "A static member belongs to the class, not to a single instance: there is one copy and it is used without creating objects (Math.max). A static method cannot directly use instance fields."
+   }
+  },
+  {
+   "id": "java-08",
+   "level": 2,
+   "q": {
+    "it": "Che differenza c'è tra overloading e overriding?",
+    "en": "What is the difference between overloading and overriding?"
+   },
+   "a": {
+    "it": "L'overloading è avere più metodi con lo stesso nome ma parametri diversi nella stessa classe (scelto a compile time). L'overriding è ridefinire in una sottoclasse un metodo ereditato con la stessa firma (scelto a runtime).",
+    "en": "Overloading means several methods with the same name but different parameters in one class (resolved at compile time). Overriding means redefining an inherited method with the same signature in a subclass (resolved at runtime)."
+   }
+  },
+  {
+   "id": "java-09",
+   "level": 2,
+   "q": {
+    "it": "Che differenza c'è tra List, Set e Map?",
+    "en": "What is the difference between List, Set and Map?"
+   },
+   "a": {
+    "it": "List è una sequenza ordinata che ammette duplicati. Set non ammette duplicati. Map associa chiavi uniche a valori e non è una Collection.",
+    "en": "A List is an ordered sequence that allows duplicates. A Set does not allow duplicates. A Map associates unique keys with values and is not a Collection."
+   }
+  },
+  {
+   "id": "java-10",
+   "level": 2,
+   "q": {
+    "it": "ArrayList o LinkedList: quando usare l'una o l'altra?",
+    "en": "ArrayList or LinkedList: when do you use each?"
+   },
+   "a": {
+    "it": "ArrayList ha accesso per indice veloce ed è quasi sempre la scelta giusta. LinkedList è comoda solo per molti inserimenti e rimozioni agli estremi; l'accesso per indice è lento.",
+    "en": "ArrayList gives fast access by index and is almost always the right choice. LinkedList only helps with many insertions and removals at the ends; access by index is slow."
+   }
+  },
+  {
+   "id": "java-11",
+   "level": 2,
+   "q": {
+    "it": "Come funziona una HashMap e perché servono hashCode() ed equals()?",
+    "en": "How does a HashMap work and why do you need hashCode() and equals()?"
+   },
+   "a": {
+    "it": "La chiave viene trasformata in un numero con hashCode(), che indica il bucket. Dentro il bucket si cerca con equals(). Se due oggetti uguali hanno hashCode diverso la ricerca fallisce, per questo i due metodi vanno ridefiniti insieme.",
+    "en": "The key is turned into a number by hashCode(), which selects the bucket. Inside the bucket equals() finds the match. If two equal objects have different hash codes the lookup fails, so both methods must be overridden together."
+   }
+  },
+  {
+   "id": "java-12",
+   "level": 2,
+   "q": {
+    "it": "Che differenza c'è tra eccezioni checked e unchecked? A cosa serve try-with-resources?",
+    "en": "What is the difference between checked and unchecked exceptions? What is try-with-resources for?"
+   },
+   "a": {
+    "it": "Le checked vanno dichiarate o gestite (IOException); le unchecked estendono RuntimeException e di solito segnalano errori di programmazione. Try-with-resources chiude automaticamente le risorse AutoCloseable, anche in caso di errore.",
+    "en": "Checked exceptions must be declared or handled (IOException); unchecked ones extend RuntimeException and usually signal programming errors. Try-with-resources automatically closes AutoCloseable resources, even when an error occurs."
+   }
+  },
+  {
+   "id": "java-13",
+   "level": 2,
+   "q": {
+    "it": "Cosa sono i generics e che vantaggio danno?",
+    "en": "What are generics and what is their benefit?"
+   },
+   "a": {
+    "it": "Permettono di parametrizzare classi e metodi con un tipo (List<String>). Il compilatore controlla i tipi, quindi si evitano cast e ClassCastException a runtime.",
+    "en": "They let you parameterize classes and methods with a type (List<String>). The compiler checks the types, so casts and ClassCastException at runtime are avoided."
+   }
+  },
+  {
+   "id": "java-14",
+   "level": 2,
+   "q": {
+    "it": "Cosa sono le Stream API? Che differenza c'è tra operazioni intermedie e terminali?",
+    "en": "What are the Stream API? What is the difference between intermediate and terminal operations?"
+   },
+   "a": {
+    "it": "Descrivono elaborazioni su collezioni in stile dichiarativo (filter, map, collect). Le operazioni intermedie sono lazy e restituiscono un altro stream; solo quella terminale (collect, forEach, count) avvia l'elaborazione.",
+    "en": "They describe processing of collections in a declarative style (filter, map, collect). Intermediate operations are lazy and return another stream; only the terminal one (collect, forEach, count) starts the processing."
+   }
+  },
+  {
+   "id": "java-15",
+   "level": 2,
+   "q": {
+    "it": "A cosa serve Optional e come NON va usato?",
+    "en": "What is Optional for and how should it NOT be used?"
+   },
+   "a": {
+    "it": "Rappresenta un valore che può mancare, evitando i null nei valori di ritorno. Non si usa per campi di classe o parametri, e non si chiama get() senza controllare: meglio orElse, orElseThrow, map.",
+    "en": "It represents a value that may be missing, avoiding nulls in return values. It is not meant for class fields or parameters, and get() should not be called without checking: prefer orElse, orElseThrow, map."
+   }
+  },
+  {
+   "id": "java-16",
+   "level": 2,
+   "q": {
+    "it": "Cosa significa final su una variabile, un metodo e una classe?",
+    "en": "What does final mean on a variable, a method and a class?"
+   },
+   "a": {
+    "it": "Su una variabile: può essere assegnata una sola volta. Su un metodo: non si può sovrascrivere. Su una classe: non si può estendere (String è final).",
+    "en": "On a variable: it can be assigned only once. On a method: it cannot be overridden. On a class: it cannot be extended (String is final)."
+   }
+  },
+  {
+   "id": "java-17",
+   "level": 2,
+   "q": {
+    "it": "Che differenza c'è tra Comparable e Comparator?",
+    "en": "What is the difference between Comparable and Comparator?"
+   },
+   "a": {
+    "it": "Comparable è implementato dalla classe stessa e definisce l'ordinamento naturale (compareTo). Comparator è un oggetto esterno che definisce un ordinamento alternativo, utile quando non si può o non si vuole modificare la classe.",
+    "en": "Comparable is implemented by the class itself and defines the natural order (compareTo). Comparator is an external object defining an alternative order, useful when you cannot or do not want to change the class."
+   }
+  },
+  {
+   "id": "java-18",
+   "level": 3,
+   "q": {
+    "it": "Cosa sono stack e heap? Come lavora il garbage collector?",
+    "en": "What are the stack and the heap? How does the garbage collector work?"
+   },
+   "a": {
+    "it": "Lo stack contiene variabili locali e chiamate di metodo, per thread. L'heap contiene gli oggetti, condiviso. Il garbage collector libera gli oggetti non più raggiungibili; un memory leak si ha comunque se restano riferimenti dimenticati (cache, liste statiche).",
+    "en": "The stack holds local variables and method calls, one per thread. The heap holds objects and is shared. The garbage collector frees objects that are no longer reachable; leaks still happen when forgotten references remain (caches, static lists)."
+   }
+  },
+  {
+   "id": "java-19",
+   "level": 3,
+   "q": {
+    "it": "Cos'è un record e quando conviene usarlo?",
+    "en": "What is a record and when is it a good choice?"
+   },
+   "a": {
+    "it": "È una classe compatta per dati immutabili: il compilatore genera costruttore, accessor, equals, hashCode e toString. Va bene per DTO e valori di ritorno; non per entità con stato modificabile.",
+    "en": "It is a compact class for immutable data: the compiler generates the constructor, accessors, equals, hashCode and toString. Good for DTOs and return values; not for entities with mutable state."
+   }
+  },
+  {
+   "id": "java-20",
+   "level": 3,
+   "q": {
+    "it": "Che differenza c'è tra synchronized, volatile e ConcurrentHashMap?",
+    "en": "What is the difference between synchronized, volatile and ConcurrentHashMap?"
+   },
+   "a": {
+    "it": "synchronized dà mutua esclusione e visibilità sul blocco. volatile garantisce solo la visibilità di una variabile, non l'atomicità di operazioni composte. ConcurrentHashMap è una mappa pensata per accessi concorrenti senza bloccare tutta la struttura.",
+    "en": "synchronized gives mutual exclusion and visibility on the block. volatile only guarantees visibility of a variable, not atomicity of compound operations. ConcurrentHashMap is a map designed for concurrent access without locking the whole structure."
+   }
+  },
+  {
+   "id": "java-21",
+   "level": 3,
+   "q": {
+    "it": "Cosa sono i virtual thread introdotti con Java 21?",
+    "en": "What are the virtual threads introduced in Java 21?"
+   },
+   "a": {
+    "it": "Sono thread molto leggeri gestiti dalla JVM, non dal sistema operativo. Permettono di scrivere codice bloccante in stile semplice (un thread per richiesta) con migliaia di richieste concorrenti, soprattutto utili per attività che attendono I/O.",
+    "en": "They are very lightweight threads managed by the JVM rather than the operating system. They allow simple blocking-style code (one thread per request) with thousands of concurrent requests, mostly useful for I/O-bound work."
+   }
+  }
+ ]
+}

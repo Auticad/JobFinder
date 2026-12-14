@@ -1,8 +1,8 @@
 # JobFinder
 
-Portale personale per cercare lavoro: raccoglie gli annunci da più fonti, li ordina in base al **tuo** profilo spiegando ogni punteggio, e ti aiuta a preparare CV e lettere. Backend Java/Spring Boot, frontend React, database PostgreSQL, tutto in Docker.
+Portale personale per cercare lavoro: raccoglie gli annunci da più fonti, li ordina in base al **tuo** profilo spiegando ogni punteggio, e ti aiuta a seguire le candidature, adattare il CV, scrivere lettere e prepararti ai colloqui. Backend Java/Spring Boot, frontend React, database PostgreSQL, tutto in Docker.
 
-> **Sintesi.** Imposti uno o più *robot di ricerca*; il portale scarica gli annunci, toglie i doppioni e li ordina con un punteggio da 0 a 100 che mostra, criterio per criterio, da cosa deriva. Il CV resta cifrato nel database. Le funzioni con intelligenza artificiale sono **facoltative, spente di default** e partono solo dopo un tuo consenso esplicito. Il resto funziona per intero senza IA e senza inviare nulla a servizi esterni.
+> **Sintesi.** Imposti uno o più *robot di ricerca*; il portale scarica gli annunci, toglie i doppioni e li ordina con un punteggio da 0 a 100 che mostra, criterio per criterio, da cosa deriva. Il CV resta cifrato nel database. Le funzioni con intelligenza artificiale sono **facoltative, spente di default** e partono solo dopo un tuo consenso esplicito. Il resto (classifica, bacheca delle candidature, banco di domande per i colloqui, versione stampabile) funziona per intero senza IA e senza inviare nulla a servizi esterni.
 
 Le schermate qui sotto sono state scattate su una copia dimostrativa con **dati interamente inventati** (annunci, aziende, profilo «Anna Esempio») e con un servizio di IA simulato: i testi di lettera e valutazione sono esempi, non l'output di un modello vero.
 
@@ -42,13 +42,35 @@ Una bozza scritta a partire dall'annuncio (descrizione completa, se la fonte la 
 
 ![Valutazione del CV rispetto a un annuncio](screenshots/valutazione-cv.png)
 
-### 6. Robot, candidature e panoramica
+### 6. Candidature su una bacheca Kanban
 
-I robot cercano per parole chiave e zona su più fonti, anche automaticamente; ogni esecuzione è registrata. Gli annunci si salvano, si scartano e si seguono come candidature (con stato e note). La panoramica riassume l'attività.
+Le candidature sono una bacheca a sette colonne: *Da candidare* (gli annunci che hai salvato), *Candidato*, *Colloquio HR*, *Colloquio tecnico*, *Offerta*, *Rifiutato*, *Nessuna risposta*. Sposti le schede trascinandole oppure dal menu a tendina in fondo alla scheda (utile da tastiera); un clic sulla scheda apre l'annuncio. Le automazioni sono volutamente prudenti: **non spostano e non cancellano mai nulla**, avvisano e lasciano decidere a te. Promemoria del colloquio nelle 24 ore precedenti, avviso sulle candidature ferme da troppo tempo (soglia regolabile) con la risposta «Ancora in corso» o «Nessuna risposta», pulsanti per scrivere un sollecito o un ringraziamento con l'IA (solo con il tuo consenso; la firma resta un segnaposto).
 
-| Robot | Candidature |
+![Bacheca Kanban delle candidature](screenshots/candidature.png)
+
+### 7. CV adattato a un annuncio (IA facoltativa)
+
+Dal dettaglio di un annuncio, «Adatta il CV», oppure dalla pagina *CV adattati* con tue indicazioni libere. L'IA riordina e riformula **solo ciò che c'è già** nel CV e nel profilo: le regole del prompt le vietano di aggiungere fatti. Poiché questo non basta, il programma controlla il risultato: se compaiono numeri (anni, percentuali, quantità) che non sono né nel CV, né nel profilo, né nelle tue indicazioni, la versione è segnalata «Da controllare». Ogni versione si salva (cifrata), si modifica a mano e si scarica in **DOCX** e **PDF**; un report elenca che cosa è stato cambiato e quali requisiti dell'annuncio il CV non copre. Il tuo nome non viene inviato al servizio di IA.
+
+![CV adattato: testo, report e avvisi](screenshots/cv-adattato.png)
+
+### 8. Allenamento ai colloqui, versione stampabile e simulazione
+
+Un banco di **155 domande curate a mano** (124 tecniche e 31 di colloquio HR) in italiano e inglese, su tre livelli, con risposte brevi come a un colloquio. Argomenti: Java, JavaScript, React, Spring Boot, API REST, scambio dati tra database e applicazione, Docker, Spring AI, RAG, embedding. Nella pagina *Allenamento* la risposta resta nascosta finché non la chiedi; poi segni «Sapevo» o «Da ripassare» e il progresso resta salvato per utente. Una pagina di **stampa** (A4, anche in PDF dal browser) produce l'elenco con le soluzioni in fondo, con le risposte o con righe vuote per scrivere. Le domande sono nel banco, non le inventa l'IA.
+
+Due funzioni con IA, facoltative: sotto ogni domanda puoi scrivere la tua risposta e farla valutare (al servizio vanno solo domanda, risposta di riferimento e il tuo testo, mai CV o profilo; il testo non è salvato); nella *Simulazione di colloquio* le domande arrivano una alla volta, senza tornare indietro, con timer facoltativo, e **una sola richiesta** valuta tutte le risposte. Media e medie per argomento le calcola il programma; si conservano solo i punteggi, mai il testo.
+
+![Allenamento ai colloqui](screenshots/allenamento.png)
+
+![Risultato di una simulazione di colloquio](screenshots/simulazione-risultato.png)
+
+### 9. Robot, panoramica e uso da telefono
+
+I robot cercano per parole chiave e zona su più fonti, anche automaticamente; ogni esecuzione è registrata. La panoramica riassume l'attività. Il menu laterale è raggiungibile a ogni larghezza: su schermi stretti diventa un pulsante «Menu» che si apre e si chiude da solo, e con la finestra bassa scorre invece di tagliare le voci.
+
+| Robot | Menu su telefono |
 |---|---|
-| ![Robot di ricerca](screenshots/robot.png) | ![Candidature per stato](screenshots/candidature.png) |
+| ![Robot di ricerca](screenshots/robot.png) | ![Menu aperto su uno schermo stretto](screenshots/menu-mobile.png) |
 
 ![Panoramica](screenshots/panoramica.png)
 
@@ -64,7 +86,9 @@ Remotive e Arbeitnow (senza chiave), Adzuna e Jooble (chiavi API gratuite, da in
 |---|---|
 | Robot di ricerca | Sì, la ricerca verso le fonti scelte (parole chiave e zona) |
 | Classifica, alias suggeriti, leggibilità del CV, confronto dei requisiti | No: tutto si calcola nel backend |
-| Bozza del profilo, lettere, requisiti dell'annuncio | Solo con consenso e con provider scelto (Claude o OpenAI). Il nome non parte; alla valutazione va solo il testo dell'annuncio |
+| Bozza del profilo, lettere, CV adattato, requisiti dell'annuncio | Solo con consenso e con provider scelto (Claude o OpenAI). Il nome non parte; alla valutazione del CV va solo il testo dell'annuncio |
+| Valutazione delle risposte e simulazione di colloquio | Solo con consenso: partono domanda, risposta di riferimento e il testo che scrivi, mai CV o profilo |
+| Banco di domande, allenamento, pagina stampabile, bacheca | No: tutto resta nel portale |
 | Affinità semantica (facoltativa, peso 0 di partenza) | Solo con consenso proprio e solo premendo «Calcola le affinità» |
 
 Quota giornaliera per utente, budget mensile complessivo e registro dei costi limitano la spesa. Le chiavi API stanno solo nelle variabili d'ambiente (`.env`), mai nel codice.
@@ -98,7 +122,7 @@ Messa in produzione, configurazione delle fonti e dell'IA, API e backup: [DOCUME
 | Database | PostgreSQL 16 |
 | Test | JUnit e Testcontainers (PostgreSQL vero) per il backend, Vitest per il frontend; integrazione continua con GitHub Actions e controllo dei segreti |
 
-Il progetto è nato per fasi (robot e fonti, CV e profilo, lettere, valutazione, classifica, affinità semantica, alias suggeriti); ogni fase ha test automatici e la suite completa del backend conta oltre 300 test.
+Il progetto è nato per fasi (robot e fonti, CV e profilo, lettere, valutazione, classifica, affinità semantica, alias suggeriti, bacheca delle candidature, banco di domande e allenamento, simulazione di colloquio, CV adattato); ogni fase ha test automatici e la suite completa del backend conta oltre 400 test, più 120 test del frontend.
 
 ## Diritti
 

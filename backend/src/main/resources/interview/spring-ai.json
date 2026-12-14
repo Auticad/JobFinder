@@ -1,0 +1,94 @@
+{
+ "topic": "spring-ai",
+ "kind": "tech",
+ "title": {
+  "it": "Spring AI",
+  "en": "Spring AI"
+ },
+ "questions": [
+  {
+   "id": "spring-ai-01",
+   "level": 1,
+   "q": {
+    "it": "Cos'è Spring AI e a cosa serve?",
+    "en": "What is Spring AI and what is it for?"
+   },
+   "a": {
+    "it": "È il progetto Spring che offre astrazioni portabili per usare modelli di IA (chat, embedding, immagini) e database vettoriali dalle applicazioni Java. Cambiando provider si cambia soprattutto la configurazione, non il codice.",
+    "en": "It is the Spring project offering portable abstractions to use AI models (chat, embedding, images) and vector databases from Java applications. Changing provider mostly means changing configuration, not code."
+   }
+  },
+  {
+   "id": "spring-ai-02",
+   "level": 1,
+   "q": {
+    "it": "A cosa serve ChatClient?",
+    "en": "What is ChatClient for?"
+   },
+   "a": {
+    "it": "È l'API fluente di Spring AI per parlare con un modello di chat, simile a RestClient: si costruisce la richiesta (prompt, messaggio di sistema, utente) e si chiama .call() o .stream(), leggendo il testo o un oggetto.",
+    "en": "It is Spring AI's fluent API for talking to a chat model, similar to RestClient: you build the request (prompt, system and user messages) and call .call() or .stream(), reading text or an object."
+   }
+  },
+  {
+   "id": "spring-ai-03",
+   "level": 1,
+   "q": {
+    "it": "Cosa sono i ruoli dei messaggi (system, user, assistant) in una chat con un modello?",
+    "en": "What are message roles (system, user, assistant) in a chat with a model?"
+   },
+   "a": {
+    "it": "Il messaggio di sistema dà le istruzioni generali (ruolo, tono, regole); i messaggi utente contengono le richieste; i messaggi assistant sono le risposte precedenti del modello. Il modello non ricorda nulla da solo: la cronologia va reinviata a ogni richiesta.",
+    "en": "The system message gives general instructions (role, tone, rules); user messages hold the requests; assistant messages are the model's earlier replies. The model remembers nothing on its own: the history is resent with each request."
+   }
+  },
+  {
+   "id": "spring-ai-04",
+   "level": 2,
+   "q": {
+    "it": "Come si ottiene una risposta strutturata (JSON → oggetto Java) da un modello?",
+    "en": "How do you get a structured answer (JSON → Java object) from a model?"
+   },
+   "a": {
+    "it": "Si chiede al ChatClient di convertire la risposta in una classe o record, per esempio con .entity(MiaClasse.class): Spring AI aggiunge le istruzioni sul formato e converte il testo. Il risultato va comunque validato, perché il modello può sbagliare formato.",
+    "en": "You ask ChatClient to convert the answer into a class or record, for example with .entity(MyClass.class): Spring AI adds format instructions and converts the text. The result must still be validated, because the model can get the format wrong."
+   }
+  },
+  {
+   "id": "spring-ai-05",
+   "level": 2,
+   "q": {
+    "it": "Cos'è il tool calling (function calling) e come si usa in Spring AI?",
+    "en": "What is tool calling (function calling) and how do you use it in Spring AI?"
+   },
+   "a": {
+    "it": "Il modello può chiedere di eseguire funzioni dell'applicazione (cercare un ordine, leggere il meteo). In Spring AI si annota un metodo con @Tool e lo si passa al ChatClient; il modello decide quando chiamarlo e l'applicazione esegue davvero la funzione e rimanda il risultato.",
+    "en": "The model can ask to run functions of the application (look up an order, read the weather). In Spring AI you annotate a method with @Tool and pass it to ChatClient; the model decides when to call it and the application actually runs the function and sends back the result."
+   }
+  },
+  {
+   "id": "spring-ai-06",
+   "level": 3,
+   "q": {
+    "it": "Cosa sono gli Advisors in Spring AI?",
+    "en": "What are Advisors in Spring AI?"
+   },
+   "a": {
+    "it": "Sono intercettori della catena di chiamata di un ChatClient, come i filtri in un server web: possono modificare richiesta e risposta. Con gli advisor si aggiungono memoria della conversazione, RAG (QuestionAnswerAdvisor) e log, senza cambiare il codice di chiamata.",
+    "en": "They are interceptors in a ChatClient call chain, like filters in a web server: they can modify the request and response. Advisors add conversation memory, RAG (QuestionAnswerAdvisor) and logging without changing the calling code."
+   }
+  },
+  {
+   "id": "spring-ai-07",
+   "level": 3,
+   "q": {
+    "it": "Come si dà memoria a una conversazione con un modello?",
+    "en": "How do you give a conversation with a model a memory?"
+   },
+   "a": {
+    "it": "Il modello è stateless: l'applicazione conserva i messaggi (ChatMemory) e ne reinvia una finestra a ogni richiesta, per esempio con un advisor di memoria. Si limita il numero di messaggi, perché cronologia lunga significa più costo e rischio di superare il contesto.",
+    "en": "The model is stateless: the application stores the messages (ChatMemory) and resends a window of them with every request, for example via a memory advisor. The number of messages is limited, since a long history means more cost and a risk of exceeding the context."
+   }
+  }
+ ]
+}

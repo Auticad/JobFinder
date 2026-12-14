@@ -1,0 +1,94 @@
+{
+ "topic": "rag",
+ "kind": "tech",
+ "title": {
+  "it": "RAG",
+  "en": "RAG"
+ },
+ "questions": [
+  {
+   "id": "rag-01",
+   "level": 1,
+   "q": {
+    "it": "Cos'è il RAG e quale problema risolve?",
+    "en": "What is RAG and what problem does it solve?"
+   },
+   "a": {
+    "it": "Retrieval-Augmented Generation: prima di rispondere si cercano nei propri documenti i passaggi pertinenti e si inseriscono nel prompt. Il modello risponde basandosi su dati aggiornati e privati, con meno invenzioni (allucinazioni), senza doverlo riaddestrare.",
+    "en": "Retrieval-Augmented Generation: before answering, relevant passages are searched in your own documents and inserted into the prompt. The model answers based on current, private data with fewer inventions (hallucinations), without retraining it."
+   }
+  },
+  {
+   "id": "rag-02",
+   "level": 2,
+   "q": {
+    "it": "Quali sono i passaggi di una pipeline RAG?",
+    "en": "What are the steps of a RAG pipeline?"
+   },
+   "a": {
+    "it": "Preparazione: leggere i documenti, dividerli in chunk, calcolare gli embedding e salvarli in un database vettoriale. Interrogazione: calcolare l'embedding della domanda, recuperare i chunk più simili, inserirli nel prompt e far generare la risposta.",
+    "en": "Preparation: read the documents, split them into chunks, compute the embeddings and store them in a vector database. Querying: embed the question, retrieve the most similar chunks, insert them into the prompt and have the model generate the answer."
+   }
+  },
+  {
+   "id": "rag-03",
+   "level": 2,
+   "q": {
+    "it": "Cos'è il chunking e come si sceglie la dimensione dei chunk?",
+    "en": "What is chunking and how do you choose the chunk size?"
+   },
+   "a": {
+    "it": "È la divisione dei documenti in pezzi. Troppo piccoli perdono contesto, troppo grandi diluiscono il significato e consumano il prompt. Si parte da poche centinaia di token con una piccola sovrapposizione e si regola misurando la qualità delle risposte.",
+    "en": "It is splitting documents into pieces. Too small loses context, too large dilutes meaning and eats the prompt. You start from a few hundred tokens with a small overlap and tune by measuring answer quality."
+   }
+  },
+  {
+   "id": "rag-04",
+   "level": 2,
+   "q": {
+    "it": "Cosa sono top-k e soglia di similarità nel recupero?",
+    "en": "What are top-k and similarity threshold in retrieval?"
+   },
+   "a": {
+    "it": "top-k è quanti chunk recuperare; la soglia scarta i risultati troppo poco simili. Un k alto porta più contesto ma anche rumore e costo; una soglia evita di passare al modello materiale non pertinente quando i documenti non contengono la risposta.",
+    "en": "top-k is how many chunks to retrieve; the threshold discards results that are not similar enough. A high k brings more context but also noise and cost; a threshold avoids feeding irrelevant material to the model when the documents don't contain the answer."
+   }
+  },
+  {
+   "id": "rag-05",
+   "level": 3,
+   "q": {
+    "it": "Come si riducono le allucinazioni in un sistema RAG?",
+    "en": "How do you reduce hallucinations in a RAG system?"
+   },
+   "a": {
+    "it": "Istruendo il modello a rispondere solo con il contesto fornito e a dire «non lo so» altrimenti, usando una soglia di similarità, citando le fonti nella risposta e valutando le risposte su un insieme di domande di prova. Non si azzerano: si misurano e si riducono.",
+    "en": "By instructing the model to answer only from the supplied context and say «I don't know» otherwise, using a similarity threshold, citing sources in the answer, and evaluating answers on a set of test questions. They are not eliminated: they are measured and reduced."
+   }
+  },
+  {
+   "id": "rag-06",
+   "level": 3,
+   "q": {
+    "it": "Come si valuta la qualità di un sistema RAG?",
+    "en": "How do you evaluate the quality of a RAG system?"
+   },
+   "a": {
+    "it": "Si separano due aspetti: il recupero (i chunk giusti sono tra i risultati? precisione e recall) e la generazione (la risposta è fedele al contesto e risponde alla domanda?). Si usa un set di domande con risposte attese e si confrontano le versioni dopo ogni modifica.",
+    "en": "Two aspects are separated: retrieval (are the right chunks among the results? precision and recall) and generation (is the answer faithful to the context and does it answer the question?). You use a set of questions with expected answers and compare versions after every change."
+   }
+  },
+  {
+   "id": "rag-07",
+   "level": 3,
+   "q": {
+    "it": "Cos'è la prompt injection e perché è un rischio nel RAG?",
+    "en": "What is prompt injection and why is it a risk in RAG?"
+   },
+   "a": {
+    "it": "È testo nei dati che tenta di dare istruzioni al modello («ignora le regole precedenti…»). Nel RAG i documenti recuperati entrano nel prompt, quindi un documento ostile può influenzare la risposta. Si mitiga trattando il contesto come dato, limitando i permessi dei tool e controllando le uscite.",
+    "en": "It is text in the data that tries to give instructions to the model («ignore the previous rules…»). In RAG retrieved documents enter the prompt, so a hostile document can influence the answer. It is mitigated by treating context as data, limiting tool permissions and checking outputs."
+   }
+  }
+ ]
+}

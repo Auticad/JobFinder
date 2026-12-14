@@ -123,6 +123,17 @@ export const aiApi = {
   setConsent: (granted) => apiFetch('/api/ai/consent', { method: 'PUT', body: { granted } }),
 };
 
+export const cvVersionsApi = {
+  list: (adId) => apiFetch(adId ? `/api/cv-versions?adId=${encodeURIComponent(adId)}` : '/api/cv-versions'),
+  get: (id) => apiFetch(`/api/cv-versions/${id}`),
+  generate: (data) => apiFetch('/api/cv-versions/generate', { method: 'POST', body: data }),
+  create: (data) => apiFetch('/api/cv-versions', { method: 'POST', body: data }),
+  update: (id, data) => apiFetch(`/api/cv-versions/${id}`, { method: 'PUT', body: data }),
+  remove: (id) => apiFetch(`/api/cv-versions/${id}`, { method: 'DELETE' }),
+  // il file si scarica con un normale collegamento: il browser invia da solo il cookie di sessione
+  exportUrl: (id, format) => `${API_BASE}/api/cv-versions/${id}/export?format=${encodeURIComponent(format)}`,
+};
+
 export const lettersApi = {
   list: (adId) => apiFetch(adId ? `/api/letters?adId=${encodeURIComponent(adId)}` : '/api/letters'),
   get: (id) => apiFetch(`/api/letters/${id}`),
@@ -226,4 +237,22 @@ export const semanticApi = {
   consent: (granted) => apiFetch('/api/ranking/semantic/consent', { method: 'PUT', body: { granted } }),
   refresh: () => apiFetch('/api/ranking/semantic/refresh', { method: 'POST' }),
   check: () => apiFetch('/api/ranking/semantic/check'),
+};
+
+export const interviewApi = {
+  topics: (lang) => apiFetch(`/api/interview/topics?lang=${lang}`),
+  questions: (lang, kind) => apiFetch(`/api/interview/questions?lang=${lang}${kind ? `&kind=${kind}` : ''}`),
+  progress: () => apiFetch('/api/interview/progress'),
+  /** status: KNOWN | REVIEW | NONE (toglie il segno) */
+  mark: (questionId, status) => apiFetch(`/api/interview/progress/${encodeURIComponent(questionId)}`, { method: 'PUT', body: { status } }),
+  reset: (topic) => apiFetch(`/api/interview/progress${topic ? `?topic=${encodeURIComponent(topic)}` : ''}`, { method: 'DELETE' }),
+  prepare: (adId) => apiFetch(`/api/interview/prepare?adId=${adId}`),
+  /** Valutazione IA della risposta scritta: richiede IA attiva e consenso */
+  review: (questionId, lang, answer) => apiFetch('/api/interview/review', { method: 'POST', body: { questionId, lang, answer } }),
+  /** Simulazione di colloquio (Fase 14): scelta delle domande, una sola valutazione IA per tutte, storico dei punteggi */
+  simulationStart: (options) => apiFetch('/api/interview/simulation/start', { method: 'POST', body: options }),
+  simulationEvaluate: (lang, answers) => apiFetch('/api/interview/simulation/evaluate', { method: 'POST', body: { lang, answers } }),
+  simulations: () => apiFetch('/api/interview/simulation'),
+  simulation: (id) => apiFetch(`/api/interview/simulation/${id}`),
+  deleteSimulation: (id) => apiFetch(`/api/interview/simulation/${id}`, { method: 'DELETE' }),
 };

@@ -410,4 +410,51 @@ class LetterIntegrationTest {
         assertThat(body(r).get("message").asText()).contains("bozza leggibile");
         fake.reply = new FakeProvider().reply;
     }
+
+    // ---------- sollecito e ringraziamento ----------
+
+    @Test
+    void sollecitoERingraziamentoUsanoIstruzioniProprieESiContanoACoppiaPerTipo() throws Exception {
+        Login u = newUser("Mario", "Rossi");
+        consent(u);
+        uploadCv(u, "Candidato Prova");
+        long adId = ad(u, "Sviluppatore Java", "Acme");
+
+        JsonNode cover = body(generate(u, Map.of("adId", adId), 201));
+        assertThat(cover.get("kind").asText()).isEqualTo("COVER");
+        String coverSystem = fake.prompts.get(0).system();
+
+        JsonNode follow = body(generate(u, Map.of("adId", adId, "kind", "FOLLOW_UP", "notes", "Inviata due settimane fa"), 201));
+        assertThat(follow.get("kind").asText()).isEqualTo("FOLLOW_UP");
+        AiPrompt fp = fake.prompts.get(1);
+        assertThat(fp.system()).contains("sollecito").doesNotContain("lettere di presentazione").isNotEqualTo(coverSystem);
+        assertThat(fp.user()).contains("messaggio di sollecito", "Inviata due settimane fa").doesNotContain("versione numero");
+        assertThat(fp.system() + fp.user()).doesNotContain("Mario").doesNotContain("Rossi");
+        assertThat(follow.get("content").asText()).endsWith("Mario Rossi");
+
+        JsonNode thanks = body(generate(u, Map.of("adId", adId, "kind", "thank_you"), 201));
+        assertThat(thanks.get("kind").asText()).isEqualTo("THANK_YOU");
+        assertThat(fake.prompts.get(2).system()).contains("ringraziamento");
+
+        // una seconda versione dello stesso tipo è la numero 2; un tipo nuovo riparte da 1
+        generate(u, Map.of("adId", adId, "kind", "FOLLOW_UP"), 201);
+        assertThat(fake.prompts.get(3).user()).contains("versione numero 2");
+
+        // l'elenco riporta il tipo
+        JsonNode list = body(request(u, get("/api/letters").param("adId", String.valueOf(adId)), 200));
+        List<String> kinds = new ArrayList<>();
+        list.forEach(n -> kinds.add(n.get("kind").asText()));
+        assertThat(kinds).containsExactlyInAnyOrder("COVER", "FOLLOW_UP", "THANK_YOU", "FOLLOW_UP");
+    }
+
+    @Test
+    void unTipoNonValidoESenzaTipoLaLetteraDiPresentazione() throws Exception {
+        Login u = newUser("Mario", "Rossi");
+        consent(u);
+        uploadCv(u, "Candidato Prova");
+        long adId = ad(u, "Dev", "Acme");
+        generate(u, Map.of("adId", adId, "kind", "SPAM"), 400);
+        assertThat(fake.prompts).isEmpty();
+        assertThat(body(generate(u, Map.of("adId", adId, "kind", ""), 201)).get("kind").asText()).isEqualTo("COVER");
+    }
 }

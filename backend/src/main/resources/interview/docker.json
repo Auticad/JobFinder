@@ -1,0 +1,130 @@
+{
+ "topic": "docker",
+ "kind": "tech",
+ "title": {
+  "it": "Docker",
+  "en": "Docker"
+ },
+ "questions": [
+  {
+   "id": "docker-01",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra immagine e container?",
+    "en": "What is the difference between an image and a container?"
+   },
+   "a": {
+    "it": "L'immagine è il modello di sola lettura con applicazione e dipendenze. Il container è un'istanza in esecuzione di un'immagine: da una stessa immagine se ne possono avviare molti.",
+    "en": "An image is the read-only template with the application and its dependencies. A container is a running instance of an image: many can be started from the same image."
+   }
+  },
+  {
+   "id": "docker-02",
+   "level": 1,
+   "q": {
+    "it": "Che differenza c'è tra un container e una macchina virtuale?",
+    "en": "What is the difference between a container and a virtual machine?"
+   },
+   "a": {
+    "it": "Una VM include un sistema operativo completo ed è emulata da un hypervisor. Un container condivide il kernel dell'host e isola solo processi e file: parte in secondi ed è molto più leggero.",
+    "en": "A VM includes a full operating system and is emulated by a hypervisor. A container shares the host kernel and isolates only processes and files: it starts in seconds and is much lighter."
+   }
+  },
+  {
+   "id": "docker-03",
+   "level": 1,
+   "q": {
+    "it": "A cosa serve un Dockerfile? Quali sono le istruzioni principali?",
+    "en": "What is a Dockerfile for? What are the main instructions?"
+   },
+   "a": {
+    "it": "Descrive come costruire un'immagine, passo per passo: FROM (immagine di base), WORKDIR, COPY (copia file), RUN (esegue comandi durante la build), EXPOSE, ENTRYPOINT/CMD (comando all'avvio).",
+    "en": "It describes how to build an image, step by step: FROM (base image), WORKDIR, COPY (copy files), RUN (run commands during the build), EXPOSE, ENTRYPOINT/CMD (command at startup)."
+   }
+  },
+  {
+   "id": "docker-04",
+   "level": 1,
+   "q": {
+    "it": "A cosa serve Docker Compose?",
+    "en": "What is Docker Compose for?"
+   },
+   "a": {
+    "it": "Permette di definire in un file YAML più servizi (per esempio backend, frontend, database) con reti, volumi e variabili, e di avviarli tutti insieme con docker compose up.",
+    "en": "It lets you define several services (for example backend, frontend, database) in a YAML file, with networks, volumes and variables, and start them all together with docker compose up."
+   }
+  },
+  {
+   "id": "docker-05",
+   "level": 1,
+   "q": {
+    "it": "Cosa succede ai dati di un container quando viene eliminato? Come si conservano?",
+    "en": "What happens to a container's data when it is removed? How do you keep it?"
+   },
+   "a": {
+    "it": "Il file system scrivibile del container si perde. I dati da conservare (database) vanno in un volume, che vive fuori dal ciclo di vita del container, oppure in una cartella dell'host montata (bind mount).",
+    "en": "The container's writable file system is lost. Data to keep (databases) goes into a volume, which lives outside the container lifecycle, or into a mounted host folder (bind mount)."
+   }
+  },
+  {
+   "id": "docker-06",
+   "level": 2,
+   "q": {
+    "it": "Come comunicano tra loro i container in Compose? Cosa significa mappare una porta?",
+    "en": "How do containers talk to each other in Compose? What does mapping a port mean?"
+   },
+   "a": {
+    "it": "I servizi di uno stesso file Compose stanno sulla stessa rete e si raggiungono usando il nome del servizio come host (db:5432). La mappatura 8080:80 collega la porta 8080 dell'host alla 80 del container, necessaria solo per accedere da fuori.",
+    "en": "Services in the same Compose file share a network and reach each other using the service name as host (db:5432). The mapping 8080:80 connects host port 8080 to container port 80, needed only to access from outside."
+   }
+  },
+  {
+   "id": "docker-07",
+   "level": 2,
+   "q": {
+    "it": "Cosa sono i layer di un'immagine e come si sfrutta la cache nella build?",
+    "en": "What are image layers and how do you use the build cache?"
+   },
+   "a": {
+    "it": "Ogni istruzione del Dockerfile crea un layer; se non è cambiata, Docker riusa quello in cache. Conviene copiare prima i file delle dipendenze (pom.xml, package.json) e installarle, e solo dopo copiare il codice, che cambia più spesso.",
+    "en": "Every Dockerfile instruction creates a layer; if it is unchanged Docker reuses the cached one. Copy dependency files first (pom.xml, package.json) and install them, then copy the code, which changes more often."
+   }
+  },
+  {
+   "id": "docker-08",
+   "level": 2,
+   "q": {
+    "it": "Cos'è una multi-stage build e perché si usa?",
+    "en": "What is a multi-stage build and why is it used?"
+   },
+   "a": {
+    "it": "Un Dockerfile con più fasi: la prima compila (JDK, Maven o Node), l'ultima contiene solo il risultato su un'immagine leggera (JRE o nginx). L'immagine finale è più piccola e non contiene strumenti di build.",
+    "en": "A Dockerfile with several stages: the first compiles (JDK, Maven or Node), the last contains only the result on a light image (JRE or nginx). The final image is smaller and has no build tools."
+   }
+  },
+  {
+   "id": "docker-09",
+   "level": 2,
+   "q": {
+    "it": "Dove vanno password e chiavi API quando si usa Docker?",
+    "en": "Where do passwords and API keys go when using Docker?"
+   },
+   "a": {
+    "it": "Mai nell'immagine né nel repository. Si passano a runtime con variabili d'ambiente (file .env escluso da Git) o con i secrets. Un segreto scritto in un layer resta recuperabile anche se poi viene cancellato.",
+    "en": "Never in the image or in the repository. They are passed at runtime through environment variables (a .env file excluded from Git) or secrets. A secret written into a layer stays recoverable even if deleted later."
+   }
+  },
+  {
+   "id": "docker-10",
+   "level": 3,
+   "q": {
+    "it": "A cosa servono healthcheck e depends_on in Compose? Il database è pronto quando il container parte?",
+    "en": "What are healthcheck and depends_on for in Compose? Is the database ready when the container starts?"
+   },
+   "a": {
+    "it": "depends_on ordina l'avvio; con condition: service_healthy aspetta che l'healthcheck del servizio dia esito positivo. Un container «avviato» non è per forza «pronto»: il database può impiegare secondi ad accettare connessioni.",
+    "en": "depends_on orders startup; with condition: service_healthy it waits for the service's healthcheck to pass. A «started» container is not necessarily «ready»: the database may need seconds to accept connections."
+   }
+  }
+ ]
+}
