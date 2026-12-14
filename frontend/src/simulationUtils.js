@@ -2,7 +2,7 @@
 // Il testo delle risposte resta solo nel browser (sessionStorage, finché la scheda è aperta) e parte verso il portale
 // soltanto quando si chiede la valutazione.
 
-export const SESSION_KEY = 'jf.simulation.v1';
+export const SIM_STORAGE_NAME = 'jf.simulation.v1';
 export const COUNTS = [5, 6, 8, 10];
 export const KINDS = ['mixed', 'tech', 'hr'];
 export const TIMERS = [0, 120, 180, 300];   // secondi per domanda; 0 = senza timer
@@ -117,7 +117,7 @@ export function validSession(s) {
 
 export function loadSession(storage = defaultStorage()) {
   try {
-    const raw = storage?.getItem(SESSION_KEY);
+    const raw = storage?.getItem(SIM_STORAGE_NAME);
     if (!raw) return null;
     const s = JSON.parse(raw);
     return validSession(s) ? s : null;
@@ -128,7 +128,7 @@ export function loadSession(storage = defaultStorage()) {
 
 export function saveSession(session, storage = defaultStorage()) {
   try {
-    storage?.setItem(SESSION_KEY, JSON.stringify(session));
+    storage?.setItem(SIM_STORAGE_NAME, JSON.stringify(session));
   } catch {
     // archivio pieno o bloccato: la sessione vale solo finché la pagina resta aperta
   }
@@ -136,7 +136,7 @@ export function saveSession(session, storage = defaultStorage()) {
 
 export function clearSession(storage = defaultStorage()) {
   try {
-    storage?.removeItem(SESSION_KEY);
+    storage?.removeItem(SIM_STORAGE_NAME);
   } catch {
     // niente da fare
   }

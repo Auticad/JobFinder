@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   answeredCount, barPercent, buildAnswers, canEvaluate, charState, clearSession, decimal, formatClock, loadSession, MAX_CHARS,
-  newSession, remainingSeconds, saveSession, SESSION_KEY, trend, validSession, weakQuestionIds,
+  newSession, remainingSeconds, saveSession, SIM_STORAGE_NAME, trend, validSession, weakQuestionIds,
 } from '../simulationUtils.js';
 
 function fakeStorage(initial = {}) {
@@ -93,8 +93,8 @@ describe('sessione nel browser', () => {
     expect(loadSession(st)).toBeNull();
   });
   it('scarta valori guasti o incompleti senza rompersi', () => {
-    expect(loadSession(fakeStorage({ [SESSION_KEY]: 'non json' }))).toBeNull();
-    expect(loadSession(fakeStorage({ [SESSION_KEY]: '{"lang":"it"}' }))).toBeNull();
+    expect(loadSession(fakeStorage({ [SIM_STORAGE_NAME]: 'non json' }))).toBeNull();
+    expect(loadSession(fakeStorage({ [SIM_STORAGE_NAME]: '{"lang":"it"}' }))).toBeNull();
     const ok = newSession({ lang: 'en', kind: 'tech', questions: [...QUESTIONS], timerSec: 0, now: 1 });
     expect(validSession({ ...ok, index: 3 })).toBe(false);
     expect(validSession({ ...ok, texts: ['a'] })).toBe(false);
