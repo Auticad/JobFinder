@@ -39,7 +39,8 @@ services:
       FRONTEND_URL: ${PUBLIC_URL}
       LINKEDIN_USER_AGENT: ${LINKEDIN_USER_AGENT:-JobFinder/1.0 (portale di ricerca annunci di lavoro)}
       AI_PROVIDER: ${AI_PROVIDER:-none}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Nome diverso dentro e fuori il contenitore: nel file .env la chiave si chiama JOBFINDER_ANTHROPIC_API_KEY, cosi' Claude Code non la scambia per la sua ANTHROPIC_API_KEY; il backend continua a leggere ANTHROPIC_API_KEY
+      ANTHROPIC_API_KEY: ${JOBFINDER_ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       AI_OPENAI_MODEL: ${AI_OPENAI_MODEL:-gpt-6.1-terra}
       AI_OPENAI_REASONING_EFFORT: ${AI_OPENAI_REASONING_EFFORT:-none}

@@ -32,9 +32,10 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@jobfinder.local}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       LINKEDIN_USER_AGENT: ${LINKEDIN_USER_AGENT:-JobFinder/0.1 (portale di ricerca annunci di lavoro)}
-      # Funzioni con IA: none = spente (predefinito). Con claude servono ANTHROPIC_API_KEY, con openai OPENAI_API_KEY, e il consenso di ogni utente
+      # Funzioni con IA: none = spente (predefinito). Con claude servono JOBFINDER_ANTHROPIC_API_KEY, con openai OPENAI_API_KEY, e il consenso di ogni utente
       AI_PROVIDER: ${AI_PROVIDER:-none}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Nome diverso dentro e fuori il contenitore: nel file .env la chiave si chiama JOBFINDER_ANTHROPIC_API_KEY, cosi' Claude Code non la scambia per la sua ANTHROPIC_API_KEY; il backend continua a leggere ANTHROPIC_API_KEY
+      ANTHROPIC_API_KEY: ${JOBFINDER_ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       AI_OPENAI_MODEL: ${AI_OPENAI_MODEL:-gpt-6.1-terra}
       AI_OPENAI_REASONING_EFFORT: ${AI_OPENAI_REASONING_EFFORT:-none}

@@ -273,7 +273,7 @@ le chiavi già salvate vanno reinserite.
 ### Funzioni con IA
 
 Spente di default (`AI_PROVIDER=none`): il portale funziona per intero senza. Con `AI_PROVIDER=claude` e
-`ANTHROPIC_API_KEY` nel file `.env` (mai nel codice) l'utente deve prima dare il consenso (`/api/ai/consent`), perché
+`JOBFINDER_ANTHROPIC_API_KEY` nel file `.env` (mai nel codice) l'utente deve prima dare il consenso (`/api/ai/consent`), perché
 il testo di annunci e CV lascia il portale. Ci sono una quota giornaliera per utente (`AI_DAILY_LIMIT_PER_USER`), un
 budget mensile complessivo (`AI_MONTHLY_BUDGET_USD`), il registro di token e costi e una cache: la stessa richiesta non
 viene pagata due volte. I testi di annunci e CV sono trattati come dati non fidati. Le funzioni attive sono la bozza del
@@ -290,7 +290,7 @@ lo permette, un limite anche nelle impostazioni di fatturazione di OpenAI.
 
 ### Lettere di presentazione e bozza del profilo (Fase 4)
 
-Servono `AI_PROVIDER=claude` con `ANTHROPIC_API_KEY` (oppure `AI_PROVIDER=openai` con `OPENAI_API_KEY`) nel `.env` e il consenso dell'utente (riquadro nella pagina). Senza, il resto del portale funziona.
+Servono `AI_PROVIDER=claude` con `JOBFINDER_ANTHROPIC_API_KEY` (oppure `AI_PROVIDER=openai` con `OPENAI_API_KEY`) nel `.env` e il consenso dell'utente (riquadro nella pagina). Senza, il resto del portale funziona.
 
 - **Lettere** (menu *Lettere*; dal dettaglio di un annuncio, «Scrivi la lettera»): l'IA riceve la descrizione dell'annuncio (quella completa, fino a 6.000 caratteri, se il portale l'ha raccolta; altrimenti l'estratto), il testo del CV corrente
   (primi 20.000 caratteri) e il profilo (titolo, riepilogo, esperienze, competenze, lingue, anni). Le preferenze (ruoli, località, remoto) non partono.
