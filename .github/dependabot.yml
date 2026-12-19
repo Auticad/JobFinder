@@ -1,18 +1,55 @@
-# Aggiornamenti automatici delle dipendenze (una pull request a settimana per ecosistema)
+# Aggiornamenti automatici: una PR raggruppata per ecosistema; i salti di versione
+# maggiore di runtime e strumenti di build si decidono a mano.
 version: 2
 updates:
   - package-ecosystem: maven
     directory: /backend
-    schedule: { interval: weekly }
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    groups:
+      maven-minori-e-patch:
+        update-types: [minor, patch]
+        exclude-patterns: ["org.springframework.boot:*"]   # Spring Boot resta una PR a parte
+    ignore:
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: npm
     directory: /frontend
-    schedule: { interval: weekly }
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    groups:
+      npm-minori-e-patch:
+        update-types: [minor, patch]
+    ignore:                      # strumenti di build collegati tra loro: si aggiornano insieme, a mano
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitejs/plugin-react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "jsdom"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: weekly, day: monday }
+    groups:
+      github-actions:
+        patterns: ["*"]
+
   - package-ecosystem: docker
     directory: /backend
-    schedule: { interval: weekly }
+    schedule: { interval: weekly, day: monday }
+    ignore:                      # il progetto è su Java 21: non passare a un'altra versione senza deciderlo
+      - dependency-name: "eclipse-temurin"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "maven"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: docker
     directory: /frontend
-    schedule: { interval: weekly }
+    schedule: { interval: weekly, day: monday }
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
