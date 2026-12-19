@@ -492,11 +492,13 @@ docker-compose.prod.yml   produzione (vedi "Messa in produzione")
 ## Uso responsabile delle fonti
 
 Il portale legge annunci da API pubbliche (Remotive, Arbeitnow, Adzuna, Jooble) e, su richiesta, da pagine web.
-Rispetta i termini d'uso di ogni fonte, i loro limiti di richieste e il `robots.txt`. Le fonti il cui `robots.txt`
-vieta l'accesso automatico (Subito.it, LinkedIn) sono spente di default: se le accendi, la responsabilità è tua.
-Il programma non aggira blocchi, limiti o controlli anti-bot.
+Per le pagine web monitorate controlla il `robots.txt` prima di ogni pagina e rispetta un intervallo minimo tra le richieste.
+Le fonti Subito.it e LinkedIn non applicano questo controllo: il loro `robots.txt` vieta l'accesso automatico senza permesso,
+quindi sono spente di default, con intervalli di 5 secondi e una cache. Se le accendi, la responsabilità è tua e nel rispetto
+dei termini d'uso dei siti. Il programma non aggira blocchi, limiti o controlli anti-bot.
 
 ## Diritti
 
-Tutti i diritti riservati. Il repository non ha una licenza d'uso: senza licenza il codice non può essere riutilizzato, modificato o
-ridistribuito senza il permesso dell'autore. Vale anche per il materiale in `screenshots/` e `site/`.
+Parti originali © 2026 Pietro Cammise; base didattica fornita nel corso (vedi «Origine e contributi» nel README). Il repository non
+ha una licenza d'uso, scelta voluta: senza licenza il codice non può essere riutilizzato, modificato o ridistribuito senza il
+permesso dell'autore. Vale anche per il materiale in `screenshots/` e `site/`.

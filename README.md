@@ -78,7 +78,7 @@ I robot cercano per parole chiave e zona su più fonti, anche automaticamente; o
 
 ## Fonti degli annunci
 
-Remotive e Arbeitnow (senza chiave), Adzuna e Jooble (chiavi API gratuite, da inserire nelle Impostazioni), pagine web da monitorare e, **spente di default**, Subito.it e LinkedIn. Il portale rispetta `robots.txt`, i limiti di richieste e i termini d'uso di ogni fonte e non aggira blocchi o controlli anti-bot; se accendi le fonti che li vietano, la responsabilità è tua. Dettagli in [DOCUMENTAZIONE.md](DOCUMENTAZIONE.md).
+Remotive e Arbeitnow (senza chiave), Adzuna e Jooble (chiavi API gratuite, da inserire nelle Impostazioni), pagine web da monitorare e, **spente di default**, Subito.it e LinkedIn. Il portale non aggira blocchi o controlli anti-bot. Regole e limiti di ogni fonte sono descritti in [Uso responsabile e limiti](#uso-responsabile-e-limiti); altri dettagli in [DOCUMENTAZIONE.md](DOCUMENTAZIONE.md).
 
 ## Che cosa lascia il portale (e quando)
 
@@ -92,6 +92,13 @@ Remotive e Arbeitnow (senza chiave), Adzuna e Jooble (chiavi API gratuite, da in
 | Affinità semantica (facoltativa, peso 0 di partenza) | Solo con consenso proprio e solo premendo «Calcola le affinità» |
 
 Quota giornaliera per utente, budget mensile complessivo e registro dei costi limitano la spesa. Le chiavi API stanno solo nelle variabili d'ambiente (`.env`), mai nel codice.
+
+## Uso responsabile e limiti
+
+- I dati raccolti restano sul computer di chi usa il portale: nel repository ci sono solo gli schemi SQL, nessun dato.
+- Per le pagine web che l'utente sceglie di monitorare, il portale legge `robots.txt` prima di ogni pagina (anche dopo un reindirizzamento) e attende almeno 2 secondi tra due richieste allo stesso sito.
+- Le fonti **Subito.it** e **LinkedIn** non applicano questo controllo: sono **spente di default**, usano intervalli lunghi (5 secondi tra due richieste) e una cache. Il `robots.txt` di entrambi vieta l'accesso automatico senza permesso, e i loro termini d'uso possono vietarlo: se le accendi, la responsabilità è tua.
+- Le fonti con API pubblica (Remotive, Arbeitnow, Adzuna, Jooble) si usano secondo le condizioni dei rispettivi servizi.
 
 ## Limiti dichiarati
 
@@ -124,8 +131,12 @@ Messa in produzione, configurazione delle fonti e dell'IA, API e backup: [DOCUME
 
 Il progetto è nato per fasi (robot e fonti, CV e profilo, lettere, valutazione, classifica, affinità semantica, alias suggeriti, bacheca delle candidature, banco di domande e allenamento, simulazione di colloquio, CV adattato); ogni fase ha test automatici e la suite completa del backend conta oltre 400 test, più 120 test del frontend.
 
+## Origine e contributi
+
+Il progetto è partito da una base didattica fornita dal docente nel corso: la creazione dell'applicazione e la parte di accesso e sicurezza. Ho poi modificato queste parti per renderle più sicure (ad esempio con la sessione su cookie HttpOnly). Tutto il resto è opera mia (fasi F0-F15): robot e fonti, profilo e CV, lettere, valutazione del CV, classifica con punteggio spiegato, affinità semantica, alias suggeriti, bacheca delle candidature, banco di domande e allenamento, simulazione di colloquio, CV adattato, oltre ai test automatici.
+
 ## Diritti
 
-**Tutti i diritti riservati.** Il repository non ha una licenza d'uso: senza licenza il codice, i testi e le immagini non possono essere riutilizzati, modificati o ridistribuiti senza il permesso scritto dell'autore.
+**Parti originali © 2026 Pietro Cammise; base didattica fornita nel corso.** Il repository non ha una licenza d'uso, ed è una scelta voluta: senza licenza il codice, i testi e le immagini non possono essere riutilizzati, modificati o ridistribuiti senza il permesso scritto dell'autore. La base didattica descritta in «Origine e contributi» non è coperta da questa dichiarazione.
 
 Una nota onesta: se il repository è pubblico, chiunque può leggerlo, e le condizioni di GitHub consentono di visualizzarlo e di crearne un fork all'interno della piattaforma. **Nessuna scelta tecnica impedisce a qualcuno di copiare ciò che è pubblico**: l'unica protezione è quella giuridica del diritto d'autore. Se vuoi un contatto per un permesso, scrivi all'autore tramite il suo profilo [Auticad](https://github.com/Auticad).
