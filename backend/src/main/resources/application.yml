@@ -69,7 +69,7 @@ app:
     # Pagine di risultati lette per ogni ricerca su Subito.it (massimo prudenziale: 5)
     max-pages: ${SUBITO_MAX_PAGES:5}
   ai:
-    # none = nessuna funzione con IA (predefinito); claude = API di Anthropic (serve ANTHROPIC_API_KEY);
+    # none = nessuna funzione con IA (predefinito); claude = API di Anthropic (serve APP_ANTHROPIC_API_KEY);
     # openai = API di OpenAI (serve OPENAI_API_KEY). In entrambi i casi serve anche il consenso dell'utente
     provider: ${AI_PROVIDER:none}
     # Limiti prudenziali: chiamate reali al giorno per utente e spesa mensile complessiva (0 = nessun limite di spesa)
@@ -79,7 +79,7 @@ app:
     # Testo massimo (caratteri) inviabile al provider in una richiesta
     max-input-chars: ${AI_MAX_INPUT_CHARS:60000}
     claude:
-      api-key: ${ANTHROPIC_API_KEY:}
+      api-key: ${APP_ANTHROPIC_API_KEY:}
       model: ${AI_CLAUDE_MODEL:claude-sonnet-5-5}
       base-url: ${AI_CLAUDE_BASE_URL:https://api.anthropic.com}
       api-version: ${AI_CLAUDE_API_VERSION:2026-10-21}

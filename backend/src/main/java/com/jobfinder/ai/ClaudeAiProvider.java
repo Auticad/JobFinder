@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * API Messages di Anthropic. La chiave (ANTHROPIC_API_KEY) si legge solo dall'ambiente e non viene mai
+ * API Messages di Anthropic. La chiave (APP_ANTHROPIC_API_KEY) si legge solo dall'ambiente e non viene mai
  * scritta nei log. Il testo inviato lascia il portale: serve il consenso dell'utente (vedi {@link AiService}).
  */
 @Component
